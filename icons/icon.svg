@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="redRing" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="55%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+    <radialGradient id="blueCore" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="208" fill="url(#redRing)" stroke="#020617" stroke-width="16"/>
+  <circle cx="256" cy="256" r="160" fill="#f8fafc" stroke="#020617" stroke-width="10"/>
+  <circle cx="256" cy="256" r="120" fill="url(#redRing)" stroke="#020617" stroke-width="10"/>
+  <circle cx="256" cy="256" r="82" fill="url(#blueCore)" stroke="#020617" stroke-width="10"/>
+  <polygon
+    points="256,184 275,232 326,236 286,269 299,319 256,291 213,319 226,269 186,236 237,232"
+    fill="#facc15"
+    stroke="#020617"
+    stroke-width="8"
+    stroke-linejoin="round"/>
+</svg>

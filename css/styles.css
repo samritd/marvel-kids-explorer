@@ -1,0 +1,278 @@
+/* ============================================================
+   Marvel Universe Explorer (Kids Edition) — Comic-Book & iPad Styles
+   Optimized for iPad Gen 9 Portrait (810x1080) & Landscape (1080x810)
+   ============================================================ */
+
+html, body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Mali', 'Thonburi', system-ui, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+/* Vibrant comic-book halftone + hero glow background */
+.comic-halftone-bg {
+    background-color: #0f172a;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 15% 20%, rgba(239, 68, 68, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.16) 0%, transparent 42%);
+    background-size: 16px 16px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+h1, h2, h3, h4, .font-comic {
+    font-family: 'Kanit', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+}
+
+/* Safe area padding for iPadOS standalone mode */
+.safe-top {
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+/* ============================================================
+   Comic Cards & 48px+ Kid-Friendly Touch Targets
+   ============================================================ */
+.comic-card {
+    border: 3px solid #1e293b;
+    box-shadow: 0 6px 0 #020617;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comic-card:hover {
+    transform: translateY(-2px);
+}
+
+.comic-btn,
+.touch-target {
+    min-height: 48px;
+    min-width: 48px;
+    touch-action: manipulation;
+}
+
+.comic-btn {
+    border: 2.5px solid #020617;
+    box-shadow: 0 4px 0 #020617;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+    cursor: pointer;
+}
+
+.comic-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #020617;
+}
+
+.comic-btn:focus-visible,
+.touch-target:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   Interactive SVG Hero Map Animations
+   ============================================================ */
+@keyframes dashFlow {
+    to {
+        stroke-dashoffset: -24;
+    }
+}
+
+.edge-active {
+    stroke-dasharray: 8 4;
+    animation: dashFlow 0.8s linear infinite;
+}
+
+@keyframes floatGem {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-6px) scale(1.05);
+    }
+}
+
+.gem-float {
+    animation: floatGem 2.6s ease-in-out infinite;
+}
+
+.hero-node {
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.hero-node:hover {
+    transform: scale(1.08);
+}
+
+.hero-node.selected {
+    transform: scale(1.14);
+}
+
+.hero-node.dimmed {
+    opacity: 0.28;
+}
+
+/* ============================================================
+   Portrait Pair & Shimmer Loader
+   ============================================================ */
+@keyframes shimmerBg {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.img-skeleton {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
+    animation: shimmerBg 1.5s infinite;
+}
+
+.portrait-box {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.portrait-box:active {
+    transform: scale(0.98);
+}
+
+/* ============================================================
+   Kid-Safe Locked Video Player — Click-Blocker & Poster Shield
+   ============================================================ */
+.vp-stage {
+    position: relative;
+    isolation: isolate;
+    border: 3px solid #334155;
+    background-color: #020617;
+}
+
+.vp-stage iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    pointer-events: none; /* Extra defense-in-depth alongside click-blocker */
+}
+
+/* Permanent transparent click-blocker covering 100% of the iframe */
+.vp-click-blocker {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* Opaque Comic Poster Shield covering 100% of iframe on UNSTARTED/PAUSED/ENDED/ERROR */
+.vp-poster-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #450a0a 100%);
+    background-size: 14px 14px, 100% 100%;
+    overflow: hidden;
+    transition: opacity 0.18s ease;
+}
+
+.vp-poster-shield.vp-shield-hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.vp-poster-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45) saturate(1.15);
+}
+
+.vp-poster-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(15, 23, 42, 0.45) 0%, rgba(2, 6, 23, 0.92) 85%);
+}
+
+/* Kid-friendly touchable range slider */
+.vp-progress-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #1e293b;
+    border-radius: 9999px;
+    border: 1.5px solid #475569;
+    min-height: 16px;
+}
+
+.vp-progress-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: #facc15;
+    border: 3px solid #020617;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.vp-progress-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: #facc15;
+    border: 3px solid #020617;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+/* ============================================================
+   iPad Gen 9 Portrait (810x1080) & Landscape (1080x810) Utilities
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* iPad Gen 9 Portrait optimizations */
+    .ipad-portrait-stack {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* iPad Gen 9 Landscape optimizations */
+    .ipad-landscape-sticky {
+        position: sticky;
+        top: 5.25rem;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ef4444;
+    border-radius: 9999px;
+}
