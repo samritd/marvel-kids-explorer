@@ -138,15 +138,15 @@ export function initPortraitModal() {
         const name = trigger.getAttribute('data-portrait-name') || '';
         const emoji = trigger.getAttribute('data-portrait-emoji') || '🦸';
         const role = trigger.getAttribute('data-portrait-role') || '';
-        const comicImg = trigger.querySelector('img[data-kind="comic"]:not(.hidden)');
-        const actorImg = trigger.querySelector('img[data-kind="actor"]:not(.hidden)');
+        const comicImg = trigger.querySelector('img[data-kind="comic"]');
+        const actorImg = trigger.querySelector('img[data-kind="actor"]');
         openPortraitModal({
             id,
             name,
             role,
             emoji,
-            comicUrl: comicImg?.src || null,
-            actorUrl: actorImg?.src || null
+            comicUrl: (comicImg && comicImg.naturalWidth > 0) ? comicImg.src : null,
+            actorUrl: (actorImg && actorImg.naturalWidth > 0) ? actorImg.src : null
         });
     });
 

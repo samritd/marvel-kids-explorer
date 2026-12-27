@@ -229,27 +229,25 @@ export function buildPortraitPairHtml(id, name, emoji = '🦸', color = '#1d4ed8
                 <div class="bg-slate-950 rounded-xl p-1.5 border border-amber-400/40 text-center">
                     <div class="text-[11px] font-comic font-bold text-amber-300 mb-1">🎨 ฉบับคอมมิค</div>
                     <div class="aspect-square w-full rounded-lg overflow-hidden img-skeleton flex items-center justify-center relative" style="background: radial-gradient(circle, ${safeColor}66 0%, #0f172a 90%)">
+                        ${buildComicFallbackHtml(emoji, 'COMICS', color, name)}
                         <img
                             data-char-id="${safeId}"
                             data-kind="comic"
                             referrerpolicy="no-referrer"
-                            loading="lazy"
                             alt="${safeName} ฉบับคอมมิค"
-                            class="w-full h-full object-cover object-top hidden">
-                        ${buildComicFallbackHtml(emoji, 'COMICS', color, name)}
+                            class="absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-opacity duration-300">
                     </div>
                 </div>
                 <div class="bg-slate-950 rounded-xl p-1.5 border border-sky-400/40 text-center">
                     <div class="text-[11px] font-comic font-bold text-sky-300 mb-1">🎬 นักแสดงปัจจุบัน</div>
                     <div class="aspect-square w-full rounded-lg overflow-hidden img-skeleton flex items-center justify-center relative" style="background: radial-gradient(circle, ${safeColor}44 0%, #0f172a 90%)">
+                        ${buildComicFallbackHtml('🎬', 'ACTOR', '#0369a1', p.actor || name)}
                         <img
                             data-char-id="${safeId}"
                             data-kind="actor"
                             referrerpolicy="no-referrer"
-                            loading="lazy"
                             alt="${safeActor || safeName}"
-                            class="w-full h-full object-cover object-top hidden">
-                        ${buildComicFallbackHtml('🎬', 'ACTOR', '#0369a1', p.actor || name)}
+                            class="absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-opacity duration-300">
                     </div>
                 </div>
             </div>
@@ -288,17 +286,24 @@ export function hydrateAllPortraits(containerEl) {
         if (parent) parent.classList.remove('img-skeleton');
 
         if (src) {
-            img.onload = () => {
-                img.classList.remove('hidden');
+            const reveal = () => {
+                img.classList.remove('opacity-0');
+                img.classList.add('opacity-100');
                 const fb = parent?.querySelector('.portrait-fallback');
                 if (fb) fb.classList.add('hidden');
             };
-            img.onerror = () => {
-                img.classList.add('hidden');
+            const hideOnError = () => {
+                img.classList.remove('opacity-100');
+                img.classList.add('opacity-0');
                 const fb = parent?.querySelector('.portrait-fallback');
                 if (fb) fb.classList.remove('hidden');
             };
+            img.onload = reveal;
+            img.onerror = hideOnError;
             img.src = src;
+            if (img.complete && img.naturalWidth > 0) {
+                reveal();
+            }
         }
     });
 }
