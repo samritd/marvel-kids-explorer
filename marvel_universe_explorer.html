@@ -7005,10 +7005,21 @@ function initApp() {
         'serviceWorker' in navigator &&
         (window.location.protocol === 'https:' || window.location.protocol === 'http:')
     ) {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let reloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!hadController || reloading) return;
+            reloading = true;
+            window.location.reload();
+        });
+
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
-                // Ignore SW registration failure in restricted/private contexts
-            });
+            navigator.serviceWorker
+                .register('./sw.js', { scope: './' })
+                .then((reg) => reg.update().catch(() => {}))
+                .catch(() => {
+                    // Ignore SW registration failure in restricted/private contexts
+                });
         });
     }
 }

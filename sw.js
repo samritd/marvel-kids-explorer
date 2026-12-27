@@ -5,9 +5,9 @@
  * GitHub Pages subpaths (e.g. `https://<user>.github.io/<repo>/`).
  */
 
-const SHELL_CACHE = 'marvel-kids-shell-v2';
-const FONTS_CACHE = 'marvel-kids-fonts-v2';
-const WIKI_CACHE = 'marvel-kids-wiki-v2';
+const SHELL_CACHE = 'marvel-kids-shell-v3';
+const FONTS_CACHE = 'marvel-kids-fonts-v3';
+const WIKI_CACHE = 'marvel-kids-wiki-v3';
 const VALID_CACHES = new Set([SHELL_CACHE, FONTS_CACHE, WIKI_CACHE]);
 
 const APP_SHELL_URLS = [
@@ -37,7 +37,14 @@ const APP_SHELL_URLS = [
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(SHELL_CACHE)
-            .then((cache) => cache.addAll(APP_SHELL_URLS))
+            .then((cache) => Promise.all(
+                APP_SHELL_URLS.map(async (url) => {
+                    const response = await fetch(new Request(url, { cache: 'reload' }));
+                    if (response && response.ok) {
+                        await cache.put(url, response);
+                    }
+                })
+            ))
             .then(() => self.skipWaiting())
     );
 });
@@ -78,6 +85,31 @@ function isWikipediaHost(hostname) {
         hostname === 'upload.wikimedia.org' ||
         hostname.endsWith('.wikimedia.org')
     );
+}
+
+async function networkFirst(request, cacheName, fallbackUrl) {
+    const cache = await caches.open(cacheName);
+    try {
+        const response = await fetch(request.url, {
+            cache: 'no-cache',
+            credentials: 'same-origin'
+        });
+        if (response && response.ok) {
+            cache.put(request, response.clone()).catch(() => {});
+            return response;
+        }
+    } catch {
+        // Offline or network error -> fall back to cache
+    }
+
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    if (fallbackUrl) {
+        const fallback = await cache.match(fallbackUrl);
+        if (fallback) return fallback;
+    }
+    return new Response('', { status: 504, statusText: 'Offline' });
 }
 
 async function cacheFirst(request, cacheName, fallbackUrl) {
@@ -149,9 +181,9 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Cache-first for same-origin App Shell & navigations
+    // Network-first with offline cache fallback for same-origin App Shell & navigations
     if (url.origin === self.location.origin) {
         const fallback = request.mode === 'navigate' ? './index.html' : null;
-        event.respondWith(cacheFirst(request, SHELL_CACHE, fallback));
+        event.respondWith(networkFirst(request, SHELL_CACHE, fallback));
     }
 });
