@@ -72,15 +72,15 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
         : [{ id: 'all', label: '🌟 ดูทุกคน' }];
 
     containerEl.innerHTML = `
-        <div class="space-y-6">
+        <div class="space-y-4 sm:space-y-6">
             <!-- แบนเนอร์หัวข้อ + ช่องค้นหา + ปุ่มกรองตามทีม -->
-            <div class="bg-gradient-to-r from-emerald-900 via-slate-800 to-indigo-900 comic-card rounded-3xl p-5 sm:p-6 space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <span class="inline-block bg-yellow-400 text-slate-950 text-xs font-comic font-bold px-3 py-1 rounded-full mb-2">
+            <div class="bg-gradient-to-r from-emerald-900 via-slate-800 to-indigo-900 comic-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3 sm:space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+                    <div class="min-w-0">
+                        <span class="inline-block bg-yellow-400 text-slate-950 text-[11px] sm:text-xs font-comic font-bold px-3 py-1 rounded-full mb-1.5 sm:mb-2">
                             ✨ อัปเดตครบ ${ENCYCLOPEDIA.length} ตัวละคร! ทีม Doomsday + X-Men + ซีรีส์ทั้งหมด
                         </span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
+                        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white flex items-center gap-2 leading-snug">
                             <span>📖</span> สารานุกรมซูเปอร์ฮีโร่และวายร้าย
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-200 mt-1">
@@ -94,7 +94,7 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
                             data-role="ency-search"
                             placeholder="🔍 พิมพ์ชื่อฮีโร่ เช่น แวนด้า, โลกิ, สตีฟ..."
                             aria-label="ค้นหาตัวละครในสารานุกรม"
-                            class="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-950/90 border-2 border-slate-600 focus:border-yellow-400 focus:outline-none text-sm text-white placeholder-slate-400"
+                            class="w-full min-w-0 min-h-[48px] px-3.5 sm:px-4 py-2.5 rounded-2xl bg-slate-950/90 border-2 border-slate-600 focus:border-yellow-400 focus:outline-none text-sm text-white placeholder-slate-400"
                         >
                         <button
                             type="button"
@@ -106,7 +106,7 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
                 </div>
 
                 <!-- ปุ่มกรองตามกลุ่มทีม -->
-                <div class="flex flex-wrap gap-2 pt-1" role="group" aria-label="กรองตัวละครตามทีม">
+                <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-1" role="group" aria-label="กรองตัวละครตามทีม">
                     ${teamsList.map((team) => {
                         const isAll = team.id === 'all';
                         const labelText = isAll && !String(team.label || '').includes(String(ENCYCLOPEDIA.length))
@@ -118,7 +118,7 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
                                 type="button"
                                 data-action="filter-team"
                                 data-team="${escapeHtml(team.id)}"
-                                class="ency-filter-btn comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3.5 py-2 rounded-2xl ${team.id === currentTeam ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-white hover:bg-slate-700'}"
+                                class="ency-filter-btn comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3 sm:px-3.5 py-2 rounded-xl sm:rounded-2xl ${team.id === currentTeam ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-white hover:bg-slate-700'}"
                             >${escapeHtml(labelText)}</button>
                         `;
                     }).join('')}
@@ -127,17 +127,17 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
 
             <!-- กล่องไขข้อสงสัยพิเศษ Doctor Doom vs Iron Man -->
             ${faqAnswer ? `
-                <div class="bg-emerald-950/80 border-2 border-emerald-400/60 rounded-3xl p-4 sm:p-5 flex items-start gap-4">
-                    <div class="text-3xl sm:text-4xl shrink-0">${escapeHtml(faqEmoji)}</div>
-                    <div>
-                        <h3 class="font-comic font-bold text-base sm:text-lg text-emerald-300">${escapeHtml(faqTitle)}</h3>
+                <div class="bg-emerald-950/80 border-2 border-emerald-400/60 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex items-start gap-3 sm:gap-4">
+                    <div class="text-2xl sm:text-4xl shrink-0">${escapeHtml(faqEmoji)}</div>
+                    <div class="min-w-0">
+                        <h3 class="font-comic font-bold text-sm sm:text-lg text-emerald-300 leading-snug">${escapeHtml(faqTitle)}</h3>
                         <p class="text-xs sm:text-sm text-emerald-100 mt-1 leading-relaxed">${escapeHtml(faqAnswer)}</p>
                     </div>
                 </div>
             ` : ''}
 
             <!-- กริดการ์ดรายละเอียดตัวละคร (2 คอลัมน์บน iPad Gen 9) -->
-            <div data-role="ency-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            <div data-role="ency-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
         </div>
     `;
 
@@ -160,7 +160,7 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
                         data-action="play-fight"
                         data-char-id="${escapeHtml(char.id)}"
                         aria-label="ดูซีนต่อสู้ ${escapeHtml(char.name)}"
-                        class="group relative w-28 sm:w-32 min-h-[64px] aspect-video rounded-xl overflow-hidden bg-slate-950 border border-rose-400/50 shrink-0 shadow focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                        class="group relative w-24 sm:w-32 min-h-[56px] sm:min-h-[64px] aspect-video rounded-xl overflow-hidden bg-slate-950 border border-rose-400/50 shrink-0 shadow focus:outline-none focus:ring-2 focus:ring-yellow-400"
                     >
                         <img src="https://i.ytimg.com/vi/${encodeURIComponent(clip.ytId)}/mqdefault.jpg" referrerpolicy="no-referrer" loading="lazy" alt="${escapeHtml(clipTitle)}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition">
                         <span class="absolute inset-0 bg-black/25 flex items-center justify-center">
@@ -241,26 +241,26 @@ export function initEncyclopediaTab(containerEl, callbacks = {}) {
             const watchNext = c.watchNext || c.watchRec || '';
 
             return `
-                <article class="ency-card bg-slate-800/95 comic-card rounded-3xl p-5 flex flex-col gap-3.5">
+                <article class="ency-card min-w-0 bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col gap-3 sm:gap-3.5">
                     <!-- ส่วนหัวการ์ดตัวละคร -->
-                    <div class="flex items-start justify-between gap-3 border-b border-slate-700 pb-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 border-4 shadow" style="background:${c.color || '#1d4ed8'}; border-color:${c.ring || '#facc15'}">
+                    <div class="flex items-start justify-between gap-2.5 sm:gap-3 border-b border-slate-700 pb-3">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shrink-0 border-4 shadow" style="background:${c.color || '#1d4ed8'}; border-color:${c.ring || '#facc15'}">
                                 ${escapeHtml(c.emoji || '🦸')}
                             </div>
                             <div class="min-w-0">
                                 ${c.teamLabel ? `
-                                    <span class="inline-block text-[11px] font-comic font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-300 border border-slate-600 mb-1">
+                                    <span class="inline-block text-[10px] sm:text-[11px] font-comic font-bold px-2 sm:px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-300 border border-slate-600 mb-1">
                                         ${escapeHtml(c.teamLabel)}
                                     </span>
                                 ` : ''}
-                                <h3 class="text-xl font-extrabold text-white leading-tight">${escapeHtml(c.name)}</h3>
-                                <p class="text-xs text-slate-400 font-comic truncate">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white leading-tight break-words">${escapeHtml(c.name)}</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400 font-comic truncate">
                                     ${escapeHtml(c.enName || '')}${c.realName ? ` • ชื่อจริง: ${escapeHtml(c.realName)}` : ''}
                                 </p>
                             </div>
                         </div>
-                        ${c.inDoomsday ? '<span class="shrink-0 bg-emerald-400 text-slate-950 font-comic font-extrabold text-[11px] px-2.5 py-1 rounded-xl border border-slate-950 shadow">🎬 อยู่ใน Doomsday!</span>' : ''}
+                        ${c.inDoomsday ? '<span class="shrink-0 bg-emerald-400 text-slate-950 font-comic font-extrabold text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-1 rounded-xl border border-slate-950 shadow">🎬 Doomsday!</span>' : ''}
                     </div>
 
                     <!-- ภาพใบหน้าฉบับคอมมิค + นักแสดงปัจจุบัน -->

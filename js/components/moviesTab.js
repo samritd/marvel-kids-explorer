@@ -73,68 +73,68 @@ export function initMoviesTab(containerEl, callbacks = {}) {
     ];
 
     containerEl.innerHTML = `
-        <div class="space-y-6">
+        <div class="space-y-4 sm:space-y-6">
             <!-- แถบความคืบหน้าการดูหนังและซีรีส์ -->
-            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 comic-card rounded-3xl p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-yellow-300 flex items-center gap-2">
+            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 comic-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                    <div class="min-w-0">
+                        <h2 class="text-lg sm:text-2xl md:text-3xl font-bold text-yellow-300 flex items-center gap-2 leading-snug">
                             <span>🍿</span> แผนที่การดูหนัง & ซีรีส์มาเวลครบทุกภาค!
                         </h2>
-                        <p class="text-sm text-indigo-100 mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-indigo-100 mt-1 leading-relaxed">
                             รวมครบทั้งหมด <b>${stats.totalAll} เรื่อง</b> (หนังโรง ${stats.totalMovies} เรื่อง + ซีรีส์ทั้งหมด ${stats.totalSeries} เรื่อง รวมถึงแอนิเมชัน ${stats.totalAnim} เรื่อง) พร้อมเรื่องย่อและคลิปตัวอย่างปลอดภัยในแอป!
                         </p>
                     </div>
-                    <div class="bg-slate-950/70 rounded-2xl px-4 py-3 border-2 border-yellow-400/50 text-center shrink-0">
+                    <div class="bg-slate-950/70 rounded-2xl px-4 py-2.5 sm:py-3 border-2 border-yellow-400/50 text-center shrink-0">
                         <div class="text-xs text-slate-300">ดูไปแล้วในหมวดนี้</div>
-                        <div class="font-comic text-2xl font-extrabold text-yellow-400">
+                        <div class="font-comic text-xl sm:text-2xl font-extrabold text-yellow-400">
                             <span data-role="watched-count">0</span> / <span data-role="total-count">${stats.totalAll}</span> เรื่อง
                         </div>
                     </div>
                 </div>
 
                 <!-- Progress Bar -->
-                <div class="mt-4 w-full bg-slate-950 rounded-full h-4 border border-slate-700 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-role="progress-track">
+                <div class="mt-3.5 sm:mt-4 w-full bg-slate-950 rounded-full h-3.5 sm:h-4 border border-slate-700 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-role="progress-track">
                     <div data-role="progress-bar" class="bg-gradient-to-r from-emerald-400 to-yellow-400 h-full transition-all duration-500" style="width: 0%;"></div>
                 </div>
 
                 <!-- ปุ่มกรอง 5 หมวด + กางทั้งหมด + ล้างติ๊กถูก -->
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap gap-2" role="group" aria-label="กรองรายการหนังและซีรีส์">
+                <div class="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="กรองรายการหนังและซีรีส์">
                         ${filterButtons.map((btn) => `
                             <button
                                 type="button"
                                 data-action="filter-movies"
                                 data-filter="${btn.id}"
-                                class="mfilter-btn comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3.5 py-2 rounded-2xl ${btn.id === currentFilter ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-white hover:bg-slate-700'}"
+                                class="mfilter-btn comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3 sm:px-3.5 py-2 rounded-xl sm:rounded-2xl ${btn.id === currentFilter ? 'bg-yellow-400 text-slate-950' : 'bg-slate-800 text-white hover:bg-slate-700'}"
                             >${escapeHtml(btn.label)}</button>
                         `).join('')}
                         <button
                             type="button"
                             data-action="toggle-all-details"
-                            class="comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3.5 py-2 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950"
+                            class="comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3 sm:px-3.5 py-2 rounded-xl sm:rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950"
                         >📖 กางเรื่องย่อทุกเรื่อง</button>
                     </div>
                     <button
                         type="button"
                         data-action="open-reset-modal"
-                        class="comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-4 py-2 rounded-2xl bg-rose-950/90 hover:bg-rose-800 text-rose-200 border-rose-500/60"
+                        class="comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-2xl bg-rose-950/90 hover:bg-rose-800 text-rose-200 border-rose-500/60"
                     >🗑️ ล้างติ๊กถูกทั้งหมด</button>
                 </div>
             </div>
 
             <!-- รายการบทและเช็กลิสต์ -->
-            <div data-role="chapters-container" class="space-y-8"></div>
+            <div data-role="chapters-container" class="space-y-5 sm:space-y-8"></div>
 
             <!-- หน้าต่างยืนยัน 2 ขั้นตอนสำหรับล้างความคืบหน้า (ป้องกันเด็กแตะโดนโดยไม่ตั้งใจ) -->
             <div
                 data-role="inline-reset-modal"
-                class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+                class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="inline-reset-title"
             >
-                <div class="bg-slate-900 comic-card rounded-3xl max-w-md w-full p-6 border-4 border-rose-500 space-y-4 text-center">
+                <div class="bg-slate-900 comic-card rounded-3xl max-w-md w-full p-4 sm:p-6 border-4 border-rose-500 space-y-4 text-center">
                     <div class="text-5xl" data-role="reset-emoji">⚠️</div>
                     <h3 id="inline-reset-title" data-role="reset-title" class="text-xl sm:text-2xl font-extrabold text-yellow-300"></h3>
                     <p data-role="reset-desc" class="text-sm text-slate-200 leading-relaxed"></p>
@@ -222,8 +222,8 @@ export function initMoviesTab(containerEl, callbacks = {}) {
                 const shortNote = m.note || (summaryText ? summaryText.slice(0, 120) + (summaryText.length > 120 ? '...' : '') : '');
 
                 return `
-                    <article class="rounded-2xl p-4 border-2 transition flex flex-col gap-3 ${isWatched ? 'bg-emerald-950/70 border-emerald-400' : (isSeries ? 'bg-slate-900/95 border-cyan-500/50 hover:border-cyan-400' : 'bg-slate-900/90 border-slate-700 hover:border-slate-500')}">
-                        <div class="flex items-start gap-3.5">
+                    <article class="min-w-0 rounded-2xl p-3 sm:p-4 border-2 transition flex flex-col gap-3 ${isWatched ? 'bg-emerald-950/70 border-emerald-400' : (isSeries ? 'bg-slate-900/95 border-cyan-500/50 hover:border-cyan-400' : 'bg-slate-900/90 border-slate-700 hover:border-slate-500')}">
+                        <div class="flex items-start gap-2.5 sm:gap-3.5">
                             <!-- ปุ่มติ๊กถูกขนาด 48x48px สำหรับ iPad Gen 9 -->
                             <button
                                 type="button"
@@ -241,9 +241,9 @@ export function initMoviesTab(containerEl, callbacks = {}) {
                                     ${m.year ? `<span class="text-xs font-comic px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(m.year)}</span>` : ''}
                                     ${m.must ? '<span class="text-[11px] font-comic font-bold px-2 py-0.5 rounded-full bg-yellow-400 text-slate-950">⭐ สำคัญมาก!</span>' : ''}
                                 </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xl shrink-0">${escapeHtml(m.emoji || (isSeries ? '📺' : '🎬'))}</span>
-                                    <h4 class="font-comic font-bold text-base sm:text-lg leading-snug ${isWatched ? 'text-emerald-300 line-through' : 'text-white'}">${escapeHtml(displayTitle)}</h4>
+                                <div class="flex items-start gap-1.5 sm:gap-2">
+                                    <span class="text-lg sm:text-xl shrink-0">${escapeHtml(m.emoji || (isSeries ? '📺' : '🎬'))}</span>
+                                    <h4 class="font-comic font-bold text-sm sm:text-lg leading-snug break-words ${isWatched ? 'text-emerald-300 line-through' : 'text-white'}">${escapeHtml(displayTitle)}</h4>
                                 </div>
                                 ${shortNote ? `<p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">${escapeHtml(shortNote)}</p>` : ''}
                                 ${m.ageGuide ? `
@@ -341,17 +341,17 @@ export function initMoviesTab(containerEl, callbacks = {}) {
             const chapDesc = chap.desc || chap.description || '';
 
             return `
-                <section class="bg-slate-800/90 comic-card rounded-3xl overflow-hidden">
-                    <div class="bg-gradient-to-r ${chapColor} p-4 sm:p-5 border-b-2 border-slate-950">
+                <section class="bg-slate-800/90 comic-card rounded-2xl sm:rounded-3xl overflow-hidden">
+                    <div class="bg-gradient-to-r ${chapColor} p-3.5 sm:p-5 border-b-2 border-slate-950">
                         ${chap.badge ? `
                             <div class="flex flex-wrap items-center gap-2 mb-1">
                                 <span class="bg-slate-950/70 text-yellow-300 text-xs font-comic font-bold px-3 py-0.5 rounded-full">${escapeHtml(chap.badge)}</span>
                             </div>
                         ` : ''}
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">${escapeHtml(chapTitle)}</h3>
+                        <h3 class="text-lg sm:text-2xl font-extrabold text-white leading-snug">${escapeHtml(chapTitle)}</h3>
                         ${chapDesc ? `<p class="text-xs sm:text-sm text-white/90 mt-1">${escapeHtml(chapDesc)}</p>` : ''}
                     </div>
-                    <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                    <div class="p-3 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-start">
                         ${cardsHtml}
                     </div>
                 </section>

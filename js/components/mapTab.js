@@ -111,43 +111,47 @@ export function initMapTab(containerEl, callbacks = {}) {
 
     const legendItems = ['friend', 'mentor', 'rival', 'multiverse'].map((key) => {
         const meta = getEdgeMeta(key);
-        return `<span class="inline-flex items-center gap-1 font-bold" style="color:${meta.color}"><span>${meta.emoji}</span>${escapeHtml(meta.label)}</span>`;
-    }).join(' <span class="text-slate-500">•</span> ');
+        return `<span class="inline-flex items-center gap-1 font-bold whitespace-nowrap" style="color:${meta.color}"><span>${meta.emoji}</span>${escapeHtml(meta.label)}</span>`;
+    }).join('');
 
     containerEl.innerHTML = `
-        <div class="space-y-5">
+        <div class="space-y-3.5 sm:space-y-5">
             <!-- กล่องคำอธิบายเส้นความสัมพันธ์ + ปุ่มกรองทีม -->
-            <div class="bg-slate-800/95 comic-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-2.5 sm:space-y-3">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-yellow-400 flex items-center gap-2">
+                    <h2 class="text-base sm:text-xl md:text-2xl font-extrabold text-yellow-400 flex items-center gap-1.5 sm:gap-2 leading-snug">
                         <span>🌟</span> แตะที่ตัวฮีโร่เพื่อดูว่าใครเป็นเพื่อนหรือคู่ปรับกับใคร!
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
-                        เส้นสีต่างๆ บอกความสัมพันธ์: ${legendItems}
-                    </p>
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs md:text-sm text-slate-200 mt-1.5 leading-snug">
+                        <span class="text-slate-300 font-comic">ความสัมพันธ์:</span>
+                        ${legendItems}
+                    </div>
                 </div>
-                <div class="flex flex-wrap gap-2" role="group" aria-label="กรองทีมฮีโร่บนแผนผัง">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2" role="group" aria-label="กรองทีมฮีโร่บนแผนผัง">
                     ${MAP_FILTERS.map((f) => `
                         <button
                             type="button"
                             data-action="filter-map"
                             data-filter="${f.id}"
-                            class="map-filter-btn comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-4 py-2 rounded-2xl ${f.id === currentFilter ? 'bg-sky-400 text-slate-950' : 'bg-slate-900 text-white hover:bg-slate-700'}"
+                            class="map-filter-btn comic-btn min-h-[48px] min-w-[48px] text-xs sm:text-sm font-comic font-bold px-2.5 sm:px-4 py-2 rounded-xl sm:rounded-2xl text-center leading-tight ${f.id === currentFilter ? 'bg-sky-400 text-slate-950' : 'bg-slate-900 text-white hover:bg-slate-700'}"
                         >${escapeHtml(f.label)}</button>
                     `).join('')}
                 </div>
             </div>
 
             <!-- กริดแสดงแผนผัง SVG คู่กับการ์ดข้อมูลฮีโร่ (iPad Gen 9 แนวนอน 2 คอลัมน์ / แนวตั้งซ้อนบน-ล่าง) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
                 <!-- แผนผัง SVG -->
-                <div class="lg:col-span-7 bg-slate-800/95 comic-card rounded-3xl p-3.5 sm:p-5">
-                    <div class="flex items-center justify-between text-xs sm:text-sm font-comic text-slate-300 px-1 mb-2">
-                        <span>🌍 ฮีโร่บนโลก (${HEROES.length} ตัวละครหลัก)</span>
+                <div class="lg:col-span-7 min-w-0 bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 text-[11px] sm:text-sm font-comic text-slate-300 px-1 mb-2">
+                        <span>🌍 ฮีโร่บนโลก (${HEROES.length} ตัวหลัก)</span>
                         <span>🌌 อวกาศ & มัลติเวิร์ส</span>
                     </div>
-                    <div class="w-full rounded-2xl overflow-hidden border-2 border-slate-700 bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 shadow-inner">
-                        <svg id="hero-map-svg" viewBox="0 0 920 540" class="w-full h-auto block select-none" role="img" aria-label="แผนผังความสัมพันธ์ฮีโร่มาเวล">
+                    <p class="sm:hidden text-center text-[11px] font-comic font-bold text-yellow-300 bg-slate-900/80 border border-slate-700 rounded-xl py-1 px-2 mb-2">
+                        👈 เลื่อนซ้าย-ขวาเพื่อดูฮีโร่ทั้งหมด 👉
+                    </p>
+                    <div class="w-full rounded-2xl overflow-x-auto touch-pan-x border-2 border-slate-700 bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 shadow-inner">
+                        <svg id="hero-map-svg" viewBox="0 0 920 540" class="min-w-[620px] sm:min-w-0 w-full h-auto block select-none" role="img" aria-label="แผนผังความสัมพันธ์ฮีโร่มาเวล">
                             <defs>
                                 <radialGradient id="earthGlow" cx="30%" cy="55%" r="45%">
                                     <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22" />
@@ -169,13 +173,13 @@ export function initMapTab(containerEl, callbacks = {}) {
                             <g data-layer="nodes"></g>
                         </svg>
                     </div>
-                    <p class="text-center text-xs text-slate-400 mt-2.5">
+                    <p class="text-center text-[11px] sm:text-xs text-slate-400 mt-2">
                         💡 เคล็ดลับ: แตะที่วงกลมฮีโร่คนไหนก็ได้ แล้วดูพลังวิเศษ รูปคอมมิคเทียบนักแสดง และซีนต่อสู้ได้เลย!
                     </p>
                 </div>
 
                 <!-- การ์ดรายละเอียดของฮีโร่ที่เลือก -->
-                <div id="hero-detail-card" class="lg:col-span-5 lg:sticky lg:top-24 bg-slate-800/95 comic-card rounded-3xl p-5 space-y-4">
+                <div id="hero-detail-card" class="lg:col-span-5 min-w-0 lg:sticky lg:top-24 bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
                 </div>
             </div>
         </div>
@@ -239,7 +243,7 @@ export function initMapTab(containerEl, callbacks = {}) {
                         data-action="play-fight"
                         data-hero-id="${escapeHtml(hero.id)}"
                         aria-label="ดูซีนต่อสู้ ${escapeHtml(hero.name)}"
-                        class="group relative w-28 sm:w-32 min-h-[64px] aspect-video rounded-xl overflow-hidden bg-slate-950 border border-rose-400/50 shrink-0 shadow focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                        class="group relative w-24 sm:w-32 min-h-[56px] sm:min-h-[64px] aspect-video rounded-xl overflow-hidden bg-slate-950 border border-rose-400/50 shrink-0 shadow focus:outline-none focus:ring-2 focus:ring-yellow-400"
                     >
                         <img src="https://i.ytimg.com/vi/${encodeURIComponent(clip.ytId)}/mqdefault.jpg" referrerpolicy="no-referrer" loading="lazy" alt="${escapeHtml(clipTitle)}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition">
                         <span class="absolute inset-0 bg-black/25 flex items-center justify-center">
@@ -306,18 +310,18 @@ export function initMapTab(containerEl, callbacks = {}) {
         const funFactText = hero.funFact || hero.fact || '';
 
         detailCard.innerHTML = `
-            <div class="flex items-center gap-3.5 border-b border-slate-700 pb-3.5">
-                <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shrink-0 border-4 shadow-lg" style="background:${hero.color || '#1d4ed8'}; border-color:${hero.ring || '#facc15'}">
+            <div class="flex items-center gap-3 sm:gap-3.5 border-b border-slate-700 pb-3 sm:pb-3.5">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0 border-4 shadow-lg" style="background:${hero.color || '#1d4ed8'}; border-color:${hero.ring || '#facc15'}">
                     ${escapeHtml(hero.emoji || '🦸')}
                 </div>
                 <div class="min-w-0">
                     ${hero.teamBadge ? `
-                        <span class="inline-block text-xs font-comic font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-300 border border-slate-600 mb-1">
+                        <span class="inline-block text-[11px] sm:text-xs font-comic font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-300 border border-slate-600 mb-1">
                             ${escapeHtml(hero.teamBadge)}
                         </span>
                     ` : ''}
-                    <h3 class="text-2xl font-extrabold text-white leading-tight">${escapeHtml(hero.fullName || hero.name)}</h3>
-                    ${hero.realName ? `<p class="text-xs text-slate-300 font-comic">ชื่อจริง: ${escapeHtml(hero.realName)}</p>` : ''}
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-tight break-words">${escapeHtml(hero.fullName || hero.name)}</h3>
+                    ${hero.realName ? `<p class="text-xs text-slate-300 font-comic break-words">ชื่อจริง: ${escapeHtml(hero.realName)}</p>` : ''}
                 </div>
             </div>
 

@@ -5,9 +5,9 @@
  * GitHub Pages subpaths (e.g. `https://<user>.github.io/<repo>/`).
  */
 
-const SHELL_CACHE = 'marvel-kids-shell-v3';
-const FONTS_CACHE = 'marvel-kids-fonts-v3';
-const WIKI_CACHE = 'marvel-kids-wiki-v3';
+const SHELL_CACHE = 'marvel-kids-shell-v4';
+const FONTS_CACHE = 'marvel-kids-fonts-v4';
+const WIKI_CACHE = 'marvel-kids-wiki-v4';
 const VALID_CACHES = new Set([SHELL_CACHE, FONTS_CACHE, WIKI_CACHE]);
 
 const APP_SHELL_URLS = [

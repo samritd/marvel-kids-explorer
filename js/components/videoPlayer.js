@@ -161,7 +161,7 @@ function updatePlayPauseButton() {
 function updateMuteButton() {
     const { btnMute } = getEls();
     if (!btnMute) return;
-    btnMute.textContent = isMuted ? '🔇 ปิดเสียง' : '🔊 เสียง';
+    btnMute.textContent = isMuted ? '🔇 เงียบ' : '🔊 เสียง';
 }
 
 function hidePosterShield() {
@@ -197,7 +197,7 @@ function showPosterShield(mode) {
         if (els.shieldMessage) els.shieldMessage.textContent = title;
         const resumeBtn = document.createElement('button');
         resumeBtn.type = 'button';
-        resumeBtn.className = 'comic-btn touch-target min-h-[52px] min-w-[160px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-6 py-3 rounded-2xl text-base sm:text-lg';
+        resumeBtn.className = 'comic-btn touch-target min-h-[40px] sm:min-h-[48px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-base rounded-xl sm:rounded-2xl whitespace-nowrap';
         resumeBtn.textContent = '▶ เล่นต่อ';
         resumeBtn.addEventListener('click', () => playClip());
         els.shieldActions?.appendChild(resumeBtn);
@@ -207,13 +207,13 @@ function showPosterShield(mode) {
 
         const replayBtn = document.createElement('button');
         replayBtn.type = 'button';
-        replayBtn.className = 'comic-btn touch-target min-h-[52px] min-w-[170px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-6 py-3 rounded-2xl text-base sm:text-lg';
+        replayBtn.className = 'comic-btn touch-target min-h-[40px] sm:min-h-[48px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-base rounded-xl sm:rounded-2xl whitespace-nowrap';
         replayBtn.textContent = '🔄 ดูซ้ำอีกครั้ง';
         replayBtn.addEventListener('click', () => replayClip());
 
         const closeBtn = document.createElement('button');
         closeBtn.type = 'button';
-        closeBtn.className = 'comic-btn touch-target min-h-[52px] min-w-[130px] bg-slate-800 hover:bg-slate-700 text-white font-comic font-bold px-5 py-3 rounded-2xl text-sm sm:text-base';
+        closeBtn.className = 'comic-btn touch-target min-h-[40px] sm:min-h-[48px] bg-slate-800 hover:bg-slate-700 text-white font-comic font-bold px-3.5 py-2 text-xs sm:px-5 sm:py-3 sm:text-base rounded-xl sm:rounded-2xl whitespace-nowrap';
         closeBtn.textContent = '✖ ปิดหน้าต่าง';
         closeBtn.addEventListener('click', () => closeLockedVideo());
 
@@ -229,7 +229,7 @@ function showPosterShield(mode) {
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
-        retryBtn.className = 'comic-btn touch-target min-h-[52px] min-w-[150px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-5 py-3 rounded-2xl text-sm sm:text-base';
+        retryBtn.className = 'comic-btn touch-target min-h-[40px] sm:min-h-[48px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-3.5 py-2 text-xs sm:px-5 sm:py-3 sm:text-base rounded-xl sm:rounded-2xl whitespace-nowrap';
         retryBtn.textContent = '🔄 ลองใหม่อีกครั้ง';
         retryBtn.addEventListener('click', () => {
             if (currentClip) mountLockedIframe(currentClip);
@@ -237,7 +237,7 @@ function showPosterShield(mode) {
 
         const closeBtn = document.createElement('button');
         closeBtn.type = 'button';
-        closeBtn.className = 'comic-btn touch-target min-h-[52px] min-w-[140px] bg-rose-600 hover:bg-rose-500 text-white font-comic font-bold px-5 py-3 rounded-2xl text-sm sm:text-base';
+        closeBtn.className = 'comic-btn touch-target min-h-[40px] sm:min-h-[48px] bg-rose-600 hover:bg-rose-500 text-white font-comic font-bold px-3.5 py-2 text-xs sm:px-5 sm:py-3 sm:text-base rounded-xl sm:rounded-2xl whitespace-nowrap';
         closeBtn.textContent = '✖ ปิดหน้าต่าง';
         closeBtn.addEventListener('click', () => closeLockedVideo());
 
@@ -250,7 +250,7 @@ function showPosterShield(mode) {
 
         const startBtn = document.createElement('button');
         startBtn.type = 'button';
-        startBtn.className = 'comic-btn touch-target min-h-[54px] min-w-[180px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-7 py-3 rounded-2xl text-base sm:text-lg';
+        startBtn.className = 'comic-btn touch-target min-h-[40px] sm:min-h-[48px] bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-comic font-extrabold px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-base rounded-xl sm:rounded-2xl whitespace-nowrap';
         startBtn.textContent = '▶ เริ่มเล่นคลิป';
         startBtn.addEventListener('click', () => playClip());
         els.shieldActions?.appendChild(startBtn);

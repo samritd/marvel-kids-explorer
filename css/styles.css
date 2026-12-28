@@ -51,9 +51,28 @@ h1, h2, h3, h4, .font-comic {
 
 .comic-btn,
 .touch-target {
-    min-height: 48px;
-    min-width: 48px;
+    min-height: 40px;
+    min-width: 40px;
     touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+    .comic-btn,
+    .touch-target {
+        min-height: 48px;
+        min-width: 48px;
+    }
+}
+
+/* Embedded iframe compact spacing tweaks (e.g. Time-to-Play on iPhone 15) */
+body.is-embedded .safe-top {
+    padding-top: 0.5rem;
+}
+
+@media (max-width: 639px) {
+    .safe-top {
+        padding-top: max(0.625rem, env(safe-area-inset-top));
+    }
 }
 
 .comic-btn {

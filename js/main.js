@@ -57,6 +57,15 @@ function getTotalWatchCount() {
 }
 
 function initApp() {
+    // 0. Detect embedded iframe mode (e.g. Time-to-Play on iPhone 15)
+    try {
+        if (window.self !== window.top) {
+            document.body.classList.add('is-embedded');
+        }
+    } catch {
+        document.body.classList.add('is-embedded');
+    }
+
     // 1. Initialize shared modals
     initVideoPlayer();
     initPortraitModal();
