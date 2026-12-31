@@ -15,11 +15,15 @@
 const SANDBOX_POLICY = 'allow-scripts allow-same-origin allow-presentation';
 const YT_NOCOOKIE_HOST = 'https://www.youtube-nocookie.com';
 const YT_IFRAME_API_SRC = 'https://www.youtube.com/iframe_api';
+const LANDSCAPE_FULLFRAME_QUERY = '(orientation: landscape) and (max-height: 540px)';
+const HUD_AUTO_HIDE_MS = 3000;
 
 let isInitialized = false;
 let ytApiPromise = null;
 let playerInstance = null;
 let progressTimer = null;
+let hudHideTimer = null;
+let landscapeQuery = null;
 let currentClip = null;
 let isPlayerReady = false;
 let isPlaying = false;
@@ -31,6 +35,8 @@ function getEls() {
     return {
         modal: document.getElementById('locked-video-modal'),
         dialog: document.getElementById('vp-dialog'),
+        header: document.querySelector('#vp-dialog .vp-header'),
+        controls: document.querySelector('#vp-dialog .vp-controls'),
         badge: document.getElementById('vp-badge'),
         title: document.getElementById('vp-title'),
         subtitle: document.getElementById('vp-subtitle'),
@@ -52,6 +58,46 @@ function getEls() {
         btnClose: document.getElementById('vp-btn-close'),
         btnCloseTop: document.getElementById('vp-btn-close-top')
     };
+}
+
+function getLandscapeQuery() {
+    if (!landscapeQuery && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        landscapeQuery = window.matchMedia(LANDSCAPE_FULLFRAME_QUERY);
+    }
+    return landscapeQuery;
+}
+
+function isLandscapeFullFrame() {
+    const mq = getLandscapeQuery();
+    if (mq) return mq.matches;
+    return typeof window !== 'undefined' && window.innerWidth > window.innerHeight && window.innerHeight <= 540;
+}
+
+function clearHudTimer() {
+    if (hudHideTimer) {
+        clearTimeout(hudHideTimer);
+        hudHideTimer = null;
+    }
+}
+
+function showHud({ autoHide = true } = {}) {
+    clearHudTimer();
+    const { modal } = getEls();
+    if (modal) {
+        modal.classList.remove('vp-hud-hidden');
+    }
+    if (autoHide && isPlaying && !isSeeking && isLandscapeFullFrame()) {
+        hudHideTimer = setTimeout(() => hideHud(), HUD_AUTO_HIDE_MS);
+    }
+}
+
+function hideHud() {
+    clearHudTimer();
+    if (!isPlaying || isSeeking || !isLandscapeFullFrame()) return;
+    const { modal } = getEls();
+    if (modal) {
+        modal.classList.add('vp-hud-hidden');
+    }
 }
 
 function sanitizeYtId(raw) {
@@ -259,8 +305,10 @@ function showPosterShield(mode) {
 
 function destroyPlayer() {
     stopProgressPolling();
+    clearHudTimer();
     isPlayerReady = false;
     isPlaying = false;
+    isSeeking = false;
     updatePlayPauseButton();
 
     if (playerInstance) {
@@ -273,7 +321,8 @@ function destroyPlayer() {
         playerInstance = null;
     }
 
-    const { iframeHost, progressBar, timeCurrent, timeTotal } = getEls();
+    const { modal, iframeHost, progressBar, timeCurrent, timeTotal } = getEls();
+    if (modal) modal.classList.remove('vp-hud-hidden');
     if (iframeHost) iframeHost.innerHTML = '';
     if (progressBar) {
         progressBar.value = '0';
@@ -298,6 +347,7 @@ async function mountLockedIframe(clip) {
     const cleanId = sanitizeYtId(clip.ytId);
     if (!cleanId) {
         showPosterShield('error');
+        showHud({ autoHide: false });
         return;
     }
 
@@ -393,22 +443,26 @@ async function mountLockedIframe(clip) {
                         hidePosterShield();
                         updatePlayPauseButton();
                         startProgressPolling();
+                        showHud({ autoHide: true });
                     } else if (state === PS.PAUSED) {
                         isPlaying = false;
                         showPosterShield('paused');
                         updatePlayPauseButton();
                         stopProgressPolling();
                         updateProgressUI();
+                        showHud({ autoHide: false });
                     } else if (state === PS.ENDED) {
                         isPlaying = false;
                         showPosterShield('ended');
                         updatePlayPauseButton();
                         stopProgressPolling();
                         updateProgressUI();
+                        showHud({ autoHide: false });
                     } else if (state === PS.UNSTARTED || state === PS.CUED) {
                         isPlaying = false;
                         showPosterShield('unstarted');
                         updatePlayPauseButton();
+                        showHud({ autoHide: false });
                     }
                 },
                 onError: () => {
@@ -417,6 +471,7 @@ async function mountLockedIframe(clip) {
                     stopProgressPolling();
                     updatePlayPauseButton();
                     showPosterShield('error');
+                    showHud({ autoHide: false });
                 }
             }
         });
@@ -424,6 +479,7 @@ async function mountLockedIframe(clip) {
         // Offline or YouTube API blocked
         isPlaying = false;
         showPosterShield('error');
+        showHud({ autoHide: false });
     }
 }
 
@@ -520,6 +576,7 @@ export function openLockedVideo({ title, subtitle, ytId, badge, emoji } = {}) {
     updateMuteButton();
 
     els.modal.classList.remove('hidden');
+    showHud({ autoHide: false });
     mountLockedIframe(currentClip);
 }
 
@@ -528,9 +585,11 @@ export function openLockedVideo({ title, subtitle, ytId, badge, emoji } = {}) {
  */
 export function closeLockedVideo() {
     const { modal } = getEls();
+    clearHudTimer();
     currentClip = null;
     destroyPlayer();
     if (modal) {
+        modal.classList.remove('vp-hud-hidden');
         modal.classList.add('hidden');
     }
 }
@@ -549,10 +608,19 @@ export function initVideoPlayer() {
     els.modal?.addEventListener('click', () => closeLockedVideo());
     els.dialog?.addEventListener('click', (e) => e.stopPropagation());
 
-    // Permanent click-blocker toggles play/pause safely via JS API
+    // Permanent click-blocker: toggles HUD in landscape full-frame while playing,
+    // otherwise toggles play/pause safely via JS API
     els.clickBlocker?.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        if (isLandscapeFullFrame() && isPlaying) {
+            if (els.modal?.classList.contains('vp-hud-hidden')) {
+                showHud({ autoHide: true });
+            } else {
+                hideHud();
+            }
+            return;
+        }
         togglePlayPause();
     });
 
@@ -561,15 +629,33 @@ export function initVideoPlayer() {
     els.btnReplay?.addEventListener('click', () => replayClip());
     els.btnMute?.addEventListener('click', () => toggleMute());
 
+    // Reset auto-hide timer when interacting with HUD header/controls while playing in landscape
+    const resetHudOnControlInteraction = (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest('#vp-progress-bar')) return;
+        if (target.closest('#vp-btn-close, #vp-btn-close-top')) return;
+        if (target.closest('#vp-btn-playpause') && isPlaying) return;
+        if (isPlaying && isLandscapeFullFrame()) {
+            showHud({ autoHide: true });
+        }
+    };
+    els.controls?.addEventListener('pointerdown', resetHudOnControlInteraction);
+    els.controls?.addEventListener('click', resetHudOnControlInteraction);
+    els.header?.addEventListener('pointerdown', resetHudOnControlInteraction);
+    els.header?.addEventListener('click', resetHudOnControlInteraction);
+
     // Scrubbable progress slider
     if (els.progressBar) {
         els.progressBar.addEventListener('pointerdown', () => {
             isSeeking = true;
+            showHud({ autoHide: false });
         });
         els.progressBar.addEventListener('input', () => {
             if (els.timeCurrent) {
                 els.timeCurrent.textContent = formatTime(els.progressBar.value);
             }
+            showHud({ autoHide: false });
         });
         els.progressBar.addEventListener('change', () => {
             isSeeking = false;
@@ -580,10 +666,40 @@ export function initVideoPlayer() {
                     // Ignore
                 }
             }
+            showHud({ autoHide: true });
         });
         els.progressBar.addEventListener('pointerup', () => {
             isSeeking = false;
+            showHud({ autoHide: true });
         });
+        els.progressBar.addEventListener('pointercancel', () => {
+            isSeeking = false;
+            showHud({ autoHide: true });
+        });
+    }
+
+    // Keep HUD state synchronized when rotating between portrait and short landscape
+    const handleLandscapeChange = (e) => {
+        const matches = typeof e?.matches === 'boolean' ? e.matches : isLandscapeFullFrame();
+        if (!els.modal || els.modal.classList.contains('hidden')) {
+            clearHudTimer();
+            els.modal?.classList.remove('vp-hud-hidden');
+            return;
+        }
+        if (matches) {
+            showHud({ autoHide: isPlaying });
+        } else {
+            clearHudTimer();
+            els.modal.classList.remove('vp-hud-hidden');
+        }
+    };
+    const mq = getLandscapeQuery();
+    if (mq) {
+        if (typeof mq.addEventListener === 'function') {
+            mq.addEventListener('change', handleLandscapeChange);
+        } else if (typeof mq.addListener === 'function') {
+            mq.addListener(handleLandscapeChange);
+        }
     }
 
     // Escape key closes video modal

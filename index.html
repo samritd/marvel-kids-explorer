@@ -104,11 +104,11 @@
     <!-- Modal 1: Kid-Safe Locked Video Player (#locked-video-modal) -->
     <!-- ========================================================= -->
     <div id="locked-video-modal" role="dialog" aria-modal="true" aria-labelledby="vp-title" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-md flex items-start sm:items-center justify-center overflow-y-auto p-2 sm:p-4">
-        <div id="vp-dialog" class="my-auto bg-slate-900 comic-card rounded-2xl sm:rounded-3xl max-w-3xl w-full p-2.5 sm:p-5 space-y-2.5 sm:space-y-3.5 border-4 border-red-500 max-h-[calc(100dvh-16px)] sm:max-h-[92vh] overflow-y-auto">
+        <div id="vp-dialog" class="vp-dialog my-auto bg-slate-900 comic-card rounded-2xl sm:rounded-3xl max-w-3xl w-full p-2.5 sm:p-5 space-y-2.5 sm:space-y-3.5 border-4 border-red-500 max-h-[calc(100dvh-16px)] sm:max-h-[92vh] overflow-y-auto">
             <!-- Header -->
-            <div class="flex items-start justify-between gap-2 sm:gap-3 border-b border-slate-700 pb-2 sm:pb-3">
+            <div class="vp-header flex items-start justify-between gap-2 sm:gap-3 border-b border-slate-700 pb-2 sm:pb-3">
                 <div class="min-w-0 flex-1">
-                    <div class="inline-flex items-center gap-1 bg-red-600 text-white text-[10px] sm:text-xs font-comic font-bold px-2.5 py-0.5 rounded-full mb-1 border border-slate-950">
+                    <div class="vp-badge-pill inline-flex items-center gap-1 bg-red-600 text-white text-[10px] sm:text-xs font-comic font-bold px-2.5 py-0.5 rounded-full mb-1 border border-slate-950">
                         <span id="vp-badge">🛡️ โหมดโรงหนังปลอดภัยสำหรับเด็ก</span>
                     </div>
                     <h3 id="vp-title" class="text-sm sm:text-lg md:text-xl font-extrabold text-yellow-400 leading-tight line-clamp-1 sm:line-clamp-2"></h3>
@@ -143,7 +143,7 @@
             </div>
 
             <!-- Custom Bottom Control Bar (Tidy 2-row layout on mobile < 640px, 1-row >= 48px on iPad) -->
-            <div class="bg-slate-950/90 rounded-xl sm:rounded-2xl p-2 sm:p-3 border-2 border-slate-700 space-y-2 sm:space-y-3">
+            <div class="vp-controls bg-slate-950/90 rounded-xl sm:rounded-2xl p-2 sm:p-3 border-2 border-slate-700 space-y-2 sm:space-y-3">
                 <!-- Progress Bar + Live mm:ss -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <span id="vp-time-current" class="font-comic font-bold text-xs sm:text-sm text-yellow-300 tabular-nums w-10 sm:w-11 text-right shrink-0">0:00</span>
@@ -182,7 +182,7 @@
             </div>
 
             <!-- Kid-Safe Notice (Hidden on mobile < 640px so modal fits 375x600 cleanly) -->
-            <div class="hidden sm:flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 bg-slate-950/70 rounded-2xl px-4 py-2 border border-slate-800">
+            <div class="vp-notice hidden sm:flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 bg-slate-950/70 rounded-2xl px-4 py-2 border border-slate-800">
                 <span>🛡️ <b>โรงหนังปลอดภัย:</b> ปุ่มควบคุมทั้งหมดอยู่ในแอปนี้ กดเล่น หยุด หรือย้อนกลับได้เองเลย!</span>
                 <span class="text-slate-400">🎧 คลิปตัวอย่างภาษาอังกฤษ</span>
             </div>
@@ -194,7 +194,7 @@
     <!-- ========================================================= -->
     <div id="portrait-modal" role="dialog" aria-modal="true" aria-labelledby="modal-char-name" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-start sm:items-center justify-center overflow-y-auto p-2.5 sm:p-4">
         <div id="portrait-modal-card" class="my-auto bg-slate-900 comic-card rounded-2xl sm:rounded-3xl max-w-2xl w-full p-3.5 sm:p-6 space-y-3 sm:space-y-4 border-4 border-yellow-400 max-h-[calc(100dvh-20px)] sm:max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
+            <div class="portrait-modal-header flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
                 <div class="min-w-0">
                     <h3 id="modal-char-name" class="text-xl sm:text-2xl font-extrabold text-yellow-400 truncate"></h3>
                     <p id="modal-actor-name" class="text-xs sm:text-sm text-slate-300 font-comic truncate"></p>
@@ -206,20 +206,20 @@
             <div class="grid grid-cols-2 gap-4">
                 <div class="bg-slate-950 rounded-2xl p-2.5 border-2 border-amber-400/60 text-center">
                     <div class="text-xs font-comic font-bold text-amber-300 mb-2">🎨 ฉบับคอมมิค (Comic)</div>
-                    <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
+                    <div class="portrait-modal-frame aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
                         <img id="modal-comic-img" src="" alt="ภาพคอมมิค" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top hidden">
                         <div id="modal-comic-fallback" class="w-full h-full flex flex-col items-center justify-center p-3"></div>
                     </div>
                 </div>
                 <div class="bg-slate-950 rounded-2xl p-2.5 border-2 border-sky-400/60 text-center">
                     <div class="text-xs font-comic font-bold text-sky-300 mb-2">🎬 นักแสดงปัจจุบัน (Actor)</div>
-                    <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
+                    <div class="portrait-modal-frame aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
                         <img id="modal-actor-img" src="" alt="ภาพนักแสดง" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top hidden">
                         <div id="modal-actor-fallback" class="w-full h-full flex flex-col items-center justify-center p-3"></div>
                     </div>
                 </div>
             </div>
-            <p class="text-center text-xs text-slate-400">💡 แตะนอกกรอบหรือกดปุ่ม "ปิด" เพื่อกลับไปหน้าเดิม</p>
+            <p class="portrait-modal-hint text-center text-xs text-slate-400">💡 แตะนอกกรอบหรือกดปุ่ม "ปิด" เพื่อกลับไปหน้าเดิม</p>
         </div>
     </div>
 

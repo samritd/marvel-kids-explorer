@@ -571,6 +571,309 @@ body.is-embedded .safe-top {
     }
 }
 
+/* ============================================================
+   Landscape Full-Frame Mode (Short Mobile Landscape <= 540px)
+   Targets iPhone Landscape (e.g. 852x340 embedded, 852x393 standalone)
+   without affecting iPad Landscape (1080x810) or Desktop viewports.
+   ============================================================ */
+@media (orientation: landscape) and (max-height: 540px) {
+    /* 1. Locked Video Player (#locked-video-modal) — YouTube Landscape Auto-Hide HUD */
+    #locked-video-modal {
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+        overflow: hidden;
+        background-color: #020617;
+    }
+
+    #vp-dialog {
+        position: relative;
+        width: 100vw;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: hidden;
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #vp-dialog > * {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    #vp-dialog:hover {
+        transform: none;
+    }
+
+    #vp-stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: #000;
+    }
+
+    #locked-video-modal .vp-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        border-bottom: 0;
+        align-items: center;
+        padding: max(0.45rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.7rem max(0.75rem, env(safe-area-inset-left));
+        background: linear-gradient(to bottom, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.58) 68%, transparent 100%);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #locked-video-modal .vp-badge-pill,
+    #locked-video-modal #vp-subtitle {
+        display: none;
+    }
+
+    #locked-video-modal #vp-title {
+        display: block;
+        -webkit-line-clamp: unset;
+        font-size: 0.95rem;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #locked-video-modal #vp-btn-close-top {
+        min-height: 36px;
+        min-width: 36px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.75rem;
+        border-radius: 0.75rem;
+    }
+
+    #locked-video-modal .vp-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        border: 0;
+        border-radius: 0;
+        background: linear-gradient(to top, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.68) 72%, transparent 100%);
+        padding: 0.65rem max(0.75rem, env(safe-area-inset-right)) max(0.45rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    #locked-video-modal .vp-controls > * {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    #locked-video-modal .vp-controls > div,
+    #locked-video-modal .vp-controls > div > div {
+        gap: 0.35rem;
+    }
+
+    #locked-video-modal .vp-controls button {
+        min-height: 36px;
+        min-width: 36px;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.75rem;
+        border-radius: 0.75rem;
+    }
+
+    #locked-video-modal #vp-btn-close {
+        display: none;
+    }
+
+    #locked-video-modal .vp-progress-range {
+        min-height: 12px;
+        height: 10px;
+    }
+
+    #locked-video-modal .vp-progress-range::-webkit-slider-thumb {
+        width: 18px;
+        height: 18px;
+    }
+
+    #locked-video-modal .vp-progress-range::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+    }
+
+    #locked-video-modal .vp-notice {
+        display: none !important;
+    }
+
+    /* Auto-hide HUD state during active landscape playback */
+    #locked-video-modal.vp-hud-hidden .vp-header {
+        opacity: 0;
+        transform: translateY(-100%);
+        pointer-events: none;
+    }
+
+    #locked-video-modal.vp-hud-hidden .vp-controls {
+        opacity: 0;
+        transform: translateY(100%);
+        pointer-events: none;
+    }
+
+    /* Compact Poster Shield so heading & buttons stay unclipped on 340px height */
+    #vp-poster-shield {
+        padding: 0.5rem max(1rem, env(safe-area-inset-right)) 0.5rem max(1rem, env(safe-area-inset-left));
+    }
+
+    #vp-shield-content {
+        gap: 0.35rem;
+        padding: 0.5rem 0.75rem;
+        max-width: 32rem;
+    }
+
+    #vp-shield-emoji {
+        font-size: 2rem;
+    }
+
+    #vp-shield-heading {
+        font-size: 1rem;
+        line-height: 1.25;
+    }
+
+    #vp-shield-message {
+        display: none;
+    }
+
+    #vp-shield-actions button {
+        min-height: 38px;
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+        border-radius: 0.75rem;
+    }
+
+    /* 2. Compact Header, Nav, Hero Map Viewport & Portrait Pair Lightbox */
+    body header > div.safe-top,
+    body.is-embedded header > div.safe-top {
+        padding-top: max(0.35rem, env(safe-area-inset-top));
+        padding-bottom: 0.35rem;
+    }
+
+    header > div > h1[class] {
+        font-size: 1.15rem;
+        line-height: 1.2;
+    }
+
+    header > div > div[class],
+    header > div > p[class] {
+        display: none;
+    }
+
+    nav[aria-label] {
+        padding-top: 0.3rem;
+        padding-bottom: 0.3rem;
+        padding-left: max(0.5rem, env(safe-area-inset-left));
+        padding-right: max(0.5rem, env(safe-area-inset-right));
+    }
+
+    nav [role="tablist"] {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.35rem;
+    }
+
+    nav [role="tab"] {
+        min-height: 34px;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.75rem;
+        border-radius: 0.75rem;
+        flex: 1 1 0%;
+    }
+
+    body > main[class] {
+        margin-top: 0.5rem;
+        padding-left: max(0.75rem, env(safe-area-inset-left));
+        padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+
+    #hero-map-viewport {
+        height: clamp(210px, calc(100dvh - 115px), 380px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #hero-map-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    #portrait-modal {
+        padding: 0.35rem max(0.5rem, env(safe-area-inset-right)) 0.35rem max(0.5rem, env(safe-area-inset-left));
+        align-items: center;
+    }
+
+    #portrait-modal-card {
+        max-height: calc(100dvh - 10px);
+        padding: 0.55rem 0.85rem;
+        border-width: 3px;
+        border-radius: 1rem;
+        overflow-y: auto;
+    }
+
+    #portrait-modal-card:hover {
+        transform: none;
+    }
+
+    #portrait-modal-card > * {
+        margin-top: 0.45rem;
+        margin-bottom: 0;
+    }
+
+    #portrait-modal-card > :first-child {
+        margin-top: 0;
+    }
+
+    #portrait-modal-card .portrait-modal-header {
+        padding-bottom: 0.4rem;
+    }
+
+    #modal-char-name {
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    #portrait-modal-close {
+        min-height: 34px;
+        min-width: 34px;
+        padding: 0.25rem 0.7rem;
+        font-size: 0.75rem;
+        border-radius: 0.75rem;
+    }
+
+    #portrait-modal-card .portrait-modal-frame {
+        height: calc(100dvh - 145px);
+        max-height: calc(100dvh - 145px);
+        width: auto;
+        max-width: calc((100dvh - 145px) * 0.75);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #portrait-modal-card .portrait-modal-hint {
+        display: none;
+    }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
@@ -668,11 +971,11 @@ body.is-embedded .safe-top {
     <!-- Modal 1: Kid-Safe Locked Video Player (#locked-video-modal) -->
     <!-- ========================================================= -->
     <div id="locked-video-modal" role="dialog" aria-modal="true" aria-labelledby="vp-title" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-md flex items-start sm:items-center justify-center overflow-y-auto p-2 sm:p-4">
-        <div id="vp-dialog" class="my-auto bg-slate-900 comic-card rounded-2xl sm:rounded-3xl max-w-3xl w-full p-2.5 sm:p-5 space-y-2.5 sm:space-y-3.5 border-4 border-red-500 max-h-[calc(100dvh-16px)] sm:max-h-[92vh] overflow-y-auto">
+        <div id="vp-dialog" class="vp-dialog my-auto bg-slate-900 comic-card rounded-2xl sm:rounded-3xl max-w-3xl w-full p-2.5 sm:p-5 space-y-2.5 sm:space-y-3.5 border-4 border-red-500 max-h-[calc(100dvh-16px)] sm:max-h-[92vh] overflow-y-auto">
             <!-- Header -->
-            <div class="flex items-start justify-between gap-2 sm:gap-3 border-b border-slate-700 pb-2 sm:pb-3">
+            <div class="vp-header flex items-start justify-between gap-2 sm:gap-3 border-b border-slate-700 pb-2 sm:pb-3">
                 <div class="min-w-0 flex-1">
-                    <div class="inline-flex items-center gap-1 bg-red-600 text-white text-[10px] sm:text-xs font-comic font-bold px-2.5 py-0.5 rounded-full mb-1 border border-slate-950">
+                    <div class="vp-badge-pill inline-flex items-center gap-1 bg-red-600 text-white text-[10px] sm:text-xs font-comic font-bold px-2.5 py-0.5 rounded-full mb-1 border border-slate-950">
                         <span id="vp-badge">🛡️ โหมดโรงหนังปลอดภัยสำหรับเด็ก</span>
                     </div>
                     <h3 id="vp-title" class="text-sm sm:text-lg md:text-xl font-extrabold text-yellow-400 leading-tight line-clamp-1 sm:line-clamp-2"></h3>
@@ -707,7 +1010,7 @@ body.is-embedded .safe-top {
             </div>
 
             <!-- Custom Bottom Control Bar (Tidy 2-row layout on mobile < 640px, 1-row >= 48px on iPad) -->
-            <div class="bg-slate-950/90 rounded-xl sm:rounded-2xl p-2 sm:p-3 border-2 border-slate-700 space-y-2 sm:space-y-3">
+            <div class="vp-controls bg-slate-950/90 rounded-xl sm:rounded-2xl p-2 sm:p-3 border-2 border-slate-700 space-y-2 sm:space-y-3">
                 <!-- Progress Bar + Live mm:ss -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <span id="vp-time-current" class="font-comic font-bold text-xs sm:text-sm text-yellow-300 tabular-nums w-10 sm:w-11 text-right shrink-0">0:00</span>
@@ -746,7 +1049,7 @@ body.is-embedded .safe-top {
             </div>
 
             <!-- Kid-Safe Notice (Hidden on mobile < 640px so modal fits 375x600 cleanly) -->
-            <div class="hidden sm:flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 bg-slate-950/70 rounded-2xl px-4 py-2 border border-slate-800">
+            <div class="vp-notice hidden sm:flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 bg-slate-950/70 rounded-2xl px-4 py-2 border border-slate-800">
                 <span>🛡️ <b>โรงหนังปลอดภัย:</b> ปุ่มควบคุมทั้งหมดอยู่ในแอปนี้ กดเล่น หยุด หรือย้อนกลับได้เองเลย!</span>
                 <span class="text-slate-400">🎧 คลิปตัวอย่างภาษาอังกฤษ</span>
             </div>
@@ -758,7 +1061,7 @@ body.is-embedded .safe-top {
     <!-- ========================================================= -->
     <div id="portrait-modal" role="dialog" aria-modal="true" aria-labelledby="modal-char-name" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-start sm:items-center justify-center overflow-y-auto p-2.5 sm:p-4">
         <div id="portrait-modal-card" class="my-auto bg-slate-900 comic-card rounded-2xl sm:rounded-3xl max-w-2xl w-full p-3.5 sm:p-6 space-y-3 sm:space-y-4 border-4 border-yellow-400 max-h-[calc(100dvh-20px)] sm:max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
+            <div class="portrait-modal-header flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
                 <div class="min-w-0">
                     <h3 id="modal-char-name" class="text-xl sm:text-2xl font-extrabold text-yellow-400 truncate"></h3>
                     <p id="modal-actor-name" class="text-xs sm:text-sm text-slate-300 font-comic truncate"></p>
@@ -770,20 +1073,20 @@ body.is-embedded .safe-top {
             <div class="grid grid-cols-2 gap-4">
                 <div class="bg-slate-950 rounded-2xl p-2.5 border-2 border-amber-400/60 text-center">
                     <div class="text-xs font-comic font-bold text-amber-300 mb-2">🎨 ฉบับคอมมิค (Comic)</div>
-                    <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
+                    <div class="portrait-modal-frame aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
                         <img id="modal-comic-img" src="" alt="ภาพคอมมิค" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top hidden">
                         <div id="modal-comic-fallback" class="w-full h-full flex flex-col items-center justify-center p-3"></div>
                     </div>
                 </div>
                 <div class="bg-slate-950 rounded-2xl p-2.5 border-2 border-sky-400/60 text-center">
                     <div class="text-xs font-comic font-bold text-sky-300 mb-2">🎬 นักแสดงปัจจุบัน (Actor)</div>
-                    <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
+                    <div class="portrait-modal-frame aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center relative">
                         <img id="modal-actor-img" src="" alt="ภาพนักแสดง" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top hidden">
                         <div id="modal-actor-fallback" class="w-full h-full flex flex-col items-center justify-center p-3"></div>
                     </div>
                 </div>
             </div>
-            <p class="text-center text-xs text-slate-400">💡 แตะนอกกรอบหรือกดปุ่ม "ปิด" เพื่อกลับไปหน้าเดิม</p>
+            <p class="portrait-modal-hint text-center text-xs text-slate-400">💡 แตะนอกกรอบหรือกดปุ่ม "ปิด" เพื่อกลับไปหน้าเดิม</p>
         </div>
     </div>
 
@@ -4995,11 +5298,15 @@ exports.initPortraitModal = initPortraitModal;
 const SANDBOX_POLICY = 'allow-scripts allow-same-origin allow-presentation';
 const YT_NOCOOKIE_HOST = 'https://www.youtube-nocookie.com';
 const YT_IFRAME_API_SRC = 'https://www.youtube.com/iframe_api';
+const LANDSCAPE_FULLFRAME_QUERY = '(orientation: landscape) and (max-height: 540px)';
+const HUD_AUTO_HIDE_MS = 3000;
 
 let isInitialized = false;
 let ytApiPromise = null;
 let playerInstance = null;
 let progressTimer = null;
+let hudHideTimer = null;
+let landscapeQuery = null;
 let currentClip = null;
 let isPlayerReady = false;
 let isPlaying = false;
@@ -5011,6 +5318,8 @@ function getEls() {
     return {
         modal: document.getElementById('locked-video-modal'),
         dialog: document.getElementById('vp-dialog'),
+        header: document.querySelector('#vp-dialog .vp-header'),
+        controls: document.querySelector('#vp-dialog .vp-controls'),
         badge: document.getElementById('vp-badge'),
         title: document.getElementById('vp-title'),
         subtitle: document.getElementById('vp-subtitle'),
@@ -5032,6 +5341,46 @@ function getEls() {
         btnClose: document.getElementById('vp-btn-close'),
         btnCloseTop: document.getElementById('vp-btn-close-top')
     };
+}
+
+function getLandscapeQuery() {
+    if (!landscapeQuery && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        landscapeQuery = window.matchMedia(LANDSCAPE_FULLFRAME_QUERY);
+    }
+    return landscapeQuery;
+}
+
+function isLandscapeFullFrame() {
+    const mq = getLandscapeQuery();
+    if (mq) return mq.matches;
+    return typeof window !== 'undefined' && window.innerWidth > window.innerHeight && window.innerHeight <= 540;
+}
+
+function clearHudTimer() {
+    if (hudHideTimer) {
+        clearTimeout(hudHideTimer);
+        hudHideTimer = null;
+    }
+}
+
+function showHud({ autoHide = true } = {}) {
+    clearHudTimer();
+    const { modal } = getEls();
+    if (modal) {
+        modal.classList.remove('vp-hud-hidden');
+    }
+    if (autoHide && isPlaying && !isSeeking && isLandscapeFullFrame()) {
+        hudHideTimer = setTimeout(() => hideHud(), HUD_AUTO_HIDE_MS);
+    }
+}
+
+function hideHud() {
+    clearHudTimer();
+    if (!isPlaying || isSeeking || !isLandscapeFullFrame()) return;
+    const { modal } = getEls();
+    if (modal) {
+        modal.classList.add('vp-hud-hidden');
+    }
 }
 
 function sanitizeYtId(raw) {
@@ -5239,8 +5588,10 @@ function showPosterShield(mode) {
 
 function destroyPlayer() {
     stopProgressPolling();
+    clearHudTimer();
     isPlayerReady = false;
     isPlaying = false;
+    isSeeking = false;
     updatePlayPauseButton();
 
     if (playerInstance) {
@@ -5253,7 +5604,8 @@ function destroyPlayer() {
         playerInstance = null;
     }
 
-    const { iframeHost, progressBar, timeCurrent, timeTotal } = getEls();
+    const { modal, iframeHost, progressBar, timeCurrent, timeTotal } = getEls();
+    if (modal) modal.classList.remove('vp-hud-hidden');
     if (iframeHost) iframeHost.innerHTML = '';
     if (progressBar) {
         progressBar.value = '0';
@@ -5278,6 +5630,7 @@ async function mountLockedIframe(clip) {
     const cleanId = sanitizeYtId(clip.ytId);
     if (!cleanId) {
         showPosterShield('error');
+        showHud({ autoHide: false });
         return;
     }
 
@@ -5373,22 +5726,26 @@ async function mountLockedIframe(clip) {
                         hidePosterShield();
                         updatePlayPauseButton();
                         startProgressPolling();
+                        showHud({ autoHide: true });
                     } else if (state === PS.PAUSED) {
                         isPlaying = false;
                         showPosterShield('paused');
                         updatePlayPauseButton();
                         stopProgressPolling();
                         updateProgressUI();
+                        showHud({ autoHide: false });
                     } else if (state === PS.ENDED) {
                         isPlaying = false;
                         showPosterShield('ended');
                         updatePlayPauseButton();
                         stopProgressPolling();
                         updateProgressUI();
+                        showHud({ autoHide: false });
                     } else if (state === PS.UNSTARTED || state === PS.CUED) {
                         isPlaying = false;
                         showPosterShield('unstarted');
                         updatePlayPauseButton();
+                        showHud({ autoHide: false });
                     }
                 },
                 onError: () => {
@@ -5397,6 +5754,7 @@ async function mountLockedIframe(clip) {
                     stopProgressPolling();
                     updatePlayPauseButton();
                     showPosterShield('error');
+                    showHud({ autoHide: false });
                 }
             }
         });
@@ -5404,6 +5762,7 @@ async function mountLockedIframe(clip) {
         // Offline or YouTube API blocked
         isPlaying = false;
         showPosterShield('error');
+        showHud({ autoHide: false });
     }
 }
 
@@ -5500,6 +5859,7 @@ function openLockedVideo({ title, subtitle, ytId, badge, emoji } = {}) {
     updateMuteButton();
 
     els.modal.classList.remove('hidden');
+    showHud({ autoHide: false });
     mountLockedIframe(currentClip);
 }
 
@@ -5508,9 +5868,11 @@ function openLockedVideo({ title, subtitle, ytId, badge, emoji } = {}) {
  */
 function closeLockedVideo() {
     const { modal } = getEls();
+    clearHudTimer();
     currentClip = null;
     destroyPlayer();
     if (modal) {
+        modal.classList.remove('vp-hud-hidden');
         modal.classList.add('hidden');
     }
 }
@@ -5529,10 +5891,19 @@ function initVideoPlayer() {
     els.modal?.addEventListener('click', () => closeLockedVideo());
     els.dialog?.addEventListener('click', (e) => e.stopPropagation());
 
-    // Permanent click-blocker toggles play/pause safely via JS API
+    // Permanent click-blocker: toggles HUD in landscape full-frame while playing,
+    // otherwise toggles play/pause safely via JS API
     els.clickBlocker?.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        if (isLandscapeFullFrame() && isPlaying) {
+            if (els.modal?.classList.contains('vp-hud-hidden')) {
+                showHud({ autoHide: true });
+            } else {
+                hideHud();
+            }
+            return;
+        }
         togglePlayPause();
     });
 
@@ -5541,15 +5912,33 @@ function initVideoPlayer() {
     els.btnReplay?.addEventListener('click', () => replayClip());
     els.btnMute?.addEventListener('click', () => toggleMute());
 
+    // Reset auto-hide timer when interacting with HUD header/controls while playing in landscape
+    const resetHudOnControlInteraction = (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest('#vp-progress-bar')) return;
+        if (target.closest('#vp-btn-close, #vp-btn-close-top')) return;
+        if (target.closest('#vp-btn-playpause') && isPlaying) return;
+        if (isPlaying && isLandscapeFullFrame()) {
+            showHud({ autoHide: true });
+        }
+    };
+    els.controls?.addEventListener('pointerdown', resetHudOnControlInteraction);
+    els.controls?.addEventListener('click', resetHudOnControlInteraction);
+    els.header?.addEventListener('pointerdown', resetHudOnControlInteraction);
+    els.header?.addEventListener('click', resetHudOnControlInteraction);
+
     // Scrubbable progress slider
     if (els.progressBar) {
         els.progressBar.addEventListener('pointerdown', () => {
             isSeeking = true;
+            showHud({ autoHide: false });
         });
         els.progressBar.addEventListener('input', () => {
             if (els.timeCurrent) {
                 els.timeCurrent.textContent = formatTime(els.progressBar.value);
             }
+            showHud({ autoHide: false });
         });
         els.progressBar.addEventListener('change', () => {
             isSeeking = false;
@@ -5560,10 +5949,40 @@ function initVideoPlayer() {
                     // Ignore
                 }
             }
+            showHud({ autoHide: true });
         });
         els.progressBar.addEventListener('pointerup', () => {
             isSeeking = false;
+            showHud({ autoHide: true });
         });
+        els.progressBar.addEventListener('pointercancel', () => {
+            isSeeking = false;
+            showHud({ autoHide: true });
+        });
+    }
+
+    // Keep HUD state synchronized when rotating between portrait and short landscape
+    const handleLandscapeChange = (e) => {
+        const matches = typeof e?.matches === 'boolean' ? e.matches : isLandscapeFullFrame();
+        if (!els.modal || els.modal.classList.contains('hidden')) {
+            clearHudTimer();
+            els.modal?.classList.remove('vp-hud-hidden');
+            return;
+        }
+        if (matches) {
+            showHud({ autoHide: isPlaying });
+        } else {
+            clearHudTimer();
+            els.modal.classList.remove('vp-hud-hidden');
+        }
+    };
+    const mq = getLandscapeQuery();
+    if (mq) {
+        if (typeof mq.addEventListener === 'function') {
+            mq.addEventListener('change', handleLandscapeChange);
+        } else if (typeof mq.addListener === 'function') {
+            mq.addListener(handleLandscapeChange);
+        }
     }
 
     // Escape key closes video modal

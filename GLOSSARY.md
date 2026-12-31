@@ -63,3 +63,7 @@ _Avoid_: Embed, YouTube video, trailer modal
 **Poster Shield**:
 An opaque comic-styled overlay placed immediately over the video frame whenever a **Locked Video Clip** is paused, ended, or blocked from embedding, preventing access to YouTube's related-video shelf or external links.
 _Avoid_: End screen, cover, thumbnail overlay
+
+**Landscape Full-Frame Mode**:
+An automatic orientation-responsive layout for short-height landscape phone screens that expands a **Locked Video Clip** to fill the entire available frame with auto-hiding controls while keeping the **Hero Map Viewport** and **Portrait Pair** lightbox unclipped.
+_Avoid_: Auto fullscreen, rotate mode, landscape theater
