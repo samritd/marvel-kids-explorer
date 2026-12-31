@@ -1,5 +1,7 @@
 # Mobile and Embedded Iframe Compact Mode (iPhone 15)
 
+> **Note:** The `min-w-[620px]` horizontally scrollable Hero Map has been superseded by [ADR 0004](./0004-interactive-hero-map-viewport-and-theater-mode.md); compact chrome and the clip-proof Locked Video Player remain active.
+
 When rendered on narrow screens (`< 640px`, e.g., iPhone 15) or inside an embedded host `<iframe>` (such as Time-to-Play, where host top/bottom bars reduce available height to ~`375×600px`), the app automatically activates compact chrome, a horizontally scrollable SVG Hero Map (`min-w-[620px]`), and a clip-proof Locked Video Player modal with a compact Poster Shield and 2-row controls—while preserving the full spacious comic layout on iPad Gen 9 and desktop.
 
 ## Considered Options

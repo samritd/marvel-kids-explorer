@@ -14,6 +14,14 @@ _Avoid_: Node, dot, vertex, map item
 A color-coded line connecting two **Hero Nodes** to show how they relate: team/friend, mentor-student, rival, or multiverse link.
 _Avoid_: Link, arrow, connection line
 
+**Hero Map Viewport**:
+An interactive pan-and-zoom frame displaying **Hero Nodes** and **Relationship Edges** so users can pinch-to-zoom on touch devices or use zoom controls on desktop without magnifying or blocking outer page navigation.
+_Avoid_: Map canvas, zoom box, SVG wrapper
+
+**Theater Mode**:
+A desktop layout mode inspired by YouTube that expands the **Hero Map Viewport** across the full browser window width and places the Hero Detail Card underneath.
+_Avoid_: Wide mode, fullscreen mode, expand view
+
 ### Watch Order & Progress
 
 **Watch Entry**:

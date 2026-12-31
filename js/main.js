@@ -45,6 +45,8 @@ function switchTab(tabName) {
         }
     });
 
+    document.body.classList.toggle('tab-map-active', tabName === 'map');
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -65,6 +67,9 @@ function initApp() {
     } catch {
         document.body.classList.add('is-embedded');
     }
+
+    // 0b. Mark Map tab active by default for desktop Theater Mode scoping
+    document.body.classList.add('tab-map-active');
 
     // 1. Initialize shared modals
     initVideoPlayer();

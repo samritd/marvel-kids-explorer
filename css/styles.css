@@ -140,6 +140,272 @@ body.is-embedded .safe-top {
 }
 
 /* ============================================================
+   Hero Map Viewport (1x-3x Pan & Zoom) & PC Theater Mode
+   ============================================================ */
+.map-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.map-viewport.is-zoomed {
+    touch-action: none;
+    cursor: grab;
+}
+
+.map-viewport.is-dragging,
+.map-viewport.is-zoomed.is-dragging {
+    cursor: grabbing;
+}
+
+#hero-map-svg {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.map-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.map-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+}
+
+.map-zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 0.75rem;
+    padding: 0.2rem;
+}
+
+.map-zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0 0.375rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #f8fafc;
+    font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.map-zoom-btn:hover:not(:disabled) {
+    background-color: #334155;
+}
+
+.map-zoom-btn:active:not(:disabled) {
+    background-color: #475569;
+}
+
+.map-zoom-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.map-zoom-readout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #fde047;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease;
+}
+
+.map-zoom-readout:hover {
+    background-color: #1e293b;
+}
+
+.map-theater-toggle {
+    display: none;
+}
+
+.map-jump-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 0.625rem;
+    transform: translateX(-50%);
+    z-index: 15;
+    max-width: calc(100% - 1rem);
+    background: rgba(15, 23, 42, 0.96);
+    color: #fde047;
+    border: 2px solid #facc15;
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.85);
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem;
+    font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.map-jump-pill.hidden {
+    display: none;
+}
+
+.map-zoom-btn:focus-visible,
+.map-zoom-readout:focus-visible,
+.map-theater-toggle:focus-visible,
+.map-jump-pill:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+    .map-zoom-btn {
+        min-height: 40px;
+        min-width: 40px;
+    }
+
+    .map-zoom-readout {
+        min-height: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .map-theater-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 40px;
+        padding: 0.35rem 0.75rem;
+        border-radius: 0.75rem;
+        font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 0.875rem;
+        line-height: 1.2;
+        background: #0f172a;
+        color: #f8fafc;
+        border: 2px solid #475569;
+        cursor: pointer;
+        white-space: nowrap;
+        touch-action: manipulation;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .map-theater-toggle:hover {
+        background: #1e293b;
+        border-color: #94a3b8;
+    }
+
+    .map-theater-toggle[aria-pressed="true"] {
+        background: #facc15;
+        color: #020617;
+        border-color: #020617;
+    }
+
+    .map-theater-toggle[aria-pressed="true"]:hover {
+        background: #fde047;
+    }
+
+    .map-jump-pill {
+        display: none !important;
+    }
+
+    /* YouTube-style PC Theater Mode (active only on Map tab) */
+    body.tab-map-active.map-theater-mode main {
+        max-width: none;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    body.tab-map-active.map-theater-mode .map-filter-card {
+        max-width: 80rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-panel {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-viewport {
+        height: clamp(460px, 74vh, 840px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card {
+        grid-column: 1 / -1;
+        position: static;
+        top: auto;
+        max-width: 80rem;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card .hero-detail-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card .hero-detail-body > * {
+        margin-top: 0;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card .hero-detail-relations-list {
+        max-height: 22rem;
+    }
+}
+
+/* ============================================================
    Portrait Pair & Shimmer Loader
    ============================================================ */
 @keyframes shimmerBg {

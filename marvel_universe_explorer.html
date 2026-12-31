@@ -164,6 +164,272 @@ body.is-embedded .safe-top {
 }
 
 /* ============================================================
+   Hero Map Viewport (1x-3x Pan & Zoom) & PC Theater Mode
+   ============================================================ */
+.map-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.map-viewport.is-zoomed {
+    touch-action: none;
+    cursor: grab;
+}
+
+.map-viewport.is-dragging,
+.map-viewport.is-zoomed.is-dragging {
+    cursor: grabbing;
+}
+
+#hero-map-svg {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.map-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.map-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+}
+
+.map-zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 0.75rem;
+    padding: 0.2rem;
+}
+
+.map-zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0 0.375rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #f8fafc;
+    font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.map-zoom-btn:hover:not(:disabled) {
+    background-color: #334155;
+}
+
+.map-zoom-btn:active:not(:disabled) {
+    background-color: #475569;
+}
+
+.map-zoom-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.map-zoom-readout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #fde047;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease;
+}
+
+.map-zoom-readout:hover {
+    background-color: #1e293b;
+}
+
+.map-theater-toggle {
+    display: none;
+}
+
+.map-jump-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 0.625rem;
+    transform: translateX(-50%);
+    z-index: 15;
+    max-width: calc(100% - 1rem);
+    background: rgba(15, 23, 42, 0.96);
+    color: #fde047;
+    border: 2px solid #facc15;
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.85);
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem;
+    font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.map-jump-pill.hidden {
+    display: none;
+}
+
+.map-zoom-btn:focus-visible,
+.map-zoom-readout:focus-visible,
+.map-theater-toggle:focus-visible,
+.map-jump-pill:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+    .map-zoom-btn {
+        min-height: 40px;
+        min-width: 40px;
+    }
+
+    .map-zoom-readout {
+        min-height: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .map-theater-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 40px;
+        padding: 0.35rem 0.75rem;
+        border-radius: 0.75rem;
+        font-family: 'Kanit', 'Thonburi', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 0.875rem;
+        line-height: 1.2;
+        background: #0f172a;
+        color: #f8fafc;
+        border: 2px solid #475569;
+        cursor: pointer;
+        white-space: nowrap;
+        touch-action: manipulation;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .map-theater-toggle:hover {
+        background: #1e293b;
+        border-color: #94a3b8;
+    }
+
+    .map-theater-toggle[aria-pressed="true"] {
+        background: #facc15;
+        color: #020617;
+        border-color: #020617;
+    }
+
+    .map-theater-toggle[aria-pressed="true"]:hover {
+        background: #fde047;
+    }
+
+    .map-jump-pill {
+        display: none !important;
+    }
+
+    /* YouTube-style PC Theater Mode (active only on Map tab) */
+    body.tab-map-active.map-theater-mode main {
+        max-width: none;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    body.tab-map-active.map-theater-mode .map-filter-card {
+        max-width: 80rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-panel {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-viewport {
+        height: clamp(460px, 74vh, 840px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-map-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card {
+        grid-column: 1 / -1;
+        position: static;
+        top: auto;
+        max-width: 80rem;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card .hero-detail-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card .hero-detail-body > * {
+        margin-top: 0;
+    }
+
+    body.tab-map-active.map-theater-mode #hero-detail-card .hero-detail-relations-list {
+        max-height: 22rem;
+    }
+}
+
+/* ============================================================
    Portrait Pair & Shimmer Loader
    ============================================================ */
 @keyframes shimmerBg {
@@ -5363,6 +5629,16 @@ const STAR_COORDS = [
     [55, 200, 1.5], [240, 325, 1.4], [485, 340, 1.7], [845, 175, 1.9], [735, 490, 1.6]
 ];
 
+const BASE_W = 920;
+const BASE_H = 540;
+const MIN_SCALE = 1;
+const MAX_SCALE = 3;
+const THEATER_STORAGE_KEY = 'marvel_kids_map_theater_v1';
+
+function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
+}
+
 function escapeHtml(str) {
     return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -5422,6 +5698,20 @@ function initMapTab(containerEl, callbacks = {}) {
     let selectedHeroId = HEROES[0] ? HEROES[0].id : null;
     let currentFilter = 'all';
 
+    // Interactive Hero Map Viewport state (SVG viewBox pan & zoom 1x-3x)
+    let scale = 1;
+    let vx = 0;
+    let vy = 0;
+    let suppressClickUntil = 0;
+
+    // Desktop Theater Mode state (persisted in localStorage)
+    let isTheaterMode = false;
+    try {
+        isTheaterMode = localStorage.getItem(THEATER_STORAGE_KEY) === '1';
+    } catch {
+        isTheaterMode = false;
+    }
+
     const heroById = new Map();
     HEROES.forEach((h) => heroById.set(h.id, h));
 
@@ -5433,7 +5723,7 @@ function initMapTab(containerEl, callbacks = {}) {
     containerEl.innerHTML = `
         <div class="space-y-3.5 sm:space-y-5">
             <!-- กล่องคำอธิบายเส้นความสัมพันธ์ + ปุ่มกรองทีม -->
-            <div class="bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-2.5 sm:space-y-3">
+            <div class="map-filter-card bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-2.5 sm:space-y-3">
                 <div>
                     <h2 class="text-base sm:text-xl md:text-2xl font-extrabold text-yellow-400 flex items-center gap-1.5 sm:gap-2 leading-snug">
                         <span>🌟</span> แตะที่ตัวฮีโร่เพื่อดูว่าใครเป็นเพื่อนหรือคู่ปรับกับใคร!
@@ -5456,18 +5746,28 @@ function initMapTab(containerEl, callbacks = {}) {
             </div>
 
             <!-- กริดแสดงแผนผัง SVG คู่กับการ์ดข้อมูลฮีโร่ (iPad Gen 9 แนวนอน 2 คอลัมน์ / แนวตั้งซ้อนบน-ล่าง) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+            <div id="hero-map-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
                 <!-- แผนผัง SVG -->
-                <div class="lg:col-span-7 min-w-0 bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3 sm:p-5">
-                    <div class="flex items-center justify-between gap-2 text-[11px] sm:text-sm font-comic text-slate-300 px-1 mb-2">
-                        <span>🌍 ฮีโร่บนโลก (${HEROES.length} ตัวหลัก)</span>
-                        <span>🌌 อวกาศ & มัลติเวิร์ส</span>
+                <div id="hero-map-panel" class="lg:col-span-7 min-w-0 bg-slate-800/95 comic-card rounded-2xl sm:rounded-3xl p-3 sm:p-5">
+                    <div class="map-header-bar">
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-sm font-comic text-slate-300 px-1">
+                            <span>🌍 ฮีโร่บนโลก (${HEROES.length} ตัวหลัก)</span>
+                            <span>🌌 อวกาศ &amp; มัลติเวิร์ส</span>
+                        </div>
+                        <div class="map-toolbar">
+                            <div class="map-zoom-controls" role="group" aria-label="ควบคุมการซูมแผนผังฮีโร่">
+                                <button type="button" data-action="map-zoom-out" class="map-zoom-btn" aria-label="ซูมออก" disabled>−</button>
+                                <button type="button" data-action="map-zoom-reset" class="map-zoom-readout" aria-label="รีเซ็ตการซูมแผนผัง">100%</button>
+                                <button type="button" data-action="map-zoom-in" class="map-zoom-btn" aria-label="ซูมเข้า">+</button>
+                            </div>
+                            <button type="button" data-action="toggle-theater" class="map-theater-toggle" aria-pressed="false" title="สลับโหมดขยายเต็มความกว้าง (กด T)">▭ ขยายเต็มจอ</button>
+                        </div>
                     </div>
                     <p class="sm:hidden text-center text-[11px] font-comic font-bold text-yellow-300 bg-slate-900/80 border border-slate-700 rounded-xl py-1 px-2 mb-2">
-                        👈 เลื่อนซ้าย-ขวาเพื่อดูฮีโร่ทั้งหมด 👉
+                        🤏 ถ่าง 2 นิ้วเพื่อซูมแผนผัง หรือแตะปุ่ม + / −
                     </p>
-                    <div class="w-full rounded-2xl overflow-x-auto touch-pan-x border-2 border-slate-700 bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 shadow-inner">
-                        <svg id="hero-map-svg" viewBox="0 0 920 540" class="min-w-[620px] sm:min-w-0 w-full h-auto block select-none" role="img" aria-label="แผนผังความสัมพันธ์ฮีโร่มาเวล">
+                    <div id="hero-map-viewport" class="map-viewport rounded-2xl border-2 border-slate-700 bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 shadow-inner">
+                        <svg id="hero-map-svg" viewBox="0 0 920 540" preserveAspectRatio="xMidYMid meet" class="w-full h-auto block select-none" role="img" aria-label="แผนผังความสัมพันธ์ฮีโร่มาเวล">
                             <defs>
                                 <radialGradient id="earthGlow" cx="30%" cy="55%" r="45%">
                                     <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22" />
@@ -5488,6 +5788,7 @@ function initMapTab(containerEl, callbacks = {}) {
                             <g data-layer="edges"></g>
                             <g data-layer="nodes"></g>
                         </svg>
+                        <button type="button" id="map-jump-detail-pill" data-action="jump-hero-detail" class="map-jump-pill hidden"></button>
                     </div>
                     <p class="text-center text-[11px] sm:text-xs text-slate-400 mt-2">
                         💡 เคล็ดลับ: แตะที่วงกลมฮีโร่คนไหนก็ได้ แล้วดูพลังวิเศษ รูปคอมมิคเทียบนักแสดง และซีนต่อสู้ได้เลย!
@@ -5501,9 +5802,181 @@ function initMapTab(containerEl, callbacks = {}) {
         </div>
     `;
 
+    const mapViewport = containerEl.querySelector('#hero-map-viewport');
+    const mapSvg = containerEl.querySelector('#hero-map-svg');
+    const jumpPill = containerEl.querySelector('#map-jump-detail-pill');
+    const zoomOutBtn = containerEl.querySelector('[data-action="map-zoom-out"]');
+    const zoomReadoutBtn = containerEl.querySelector('[data-action="map-zoom-reset"]');
+    const zoomInBtn = containerEl.querySelector('[data-action="map-zoom-in"]');
+    const theaterToggleBtn = containerEl.querySelector('[data-action="toggle-theater"]');
     const edgesLayer = containerEl.querySelector('[data-layer="edges"]');
     const nodesLayer = containerEl.querySelector('[data-layer="nodes"]');
     const detailCard = containerEl.querySelector('#hero-detail-card');
+
+    function getRenderedScale() {
+        if (!mapSvg) return 1;
+        const vw = BASE_W / scale;
+        const vh = BASE_H / scale;
+        if (typeof mapSvg.getScreenCTM === 'function') {
+            const ctm = mapSvg.getScreenCTM();
+            if (ctm && ctm.a > 0 && Number.isFinite(ctm.a)) {
+                return ctm.a;
+            }
+        }
+        const rect = mapSvg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return 1;
+        return Math.min(rect.width / vw, rect.height / vh);
+    }
+
+    function clientToSvg(clientX, clientY) {
+        const vw = BASE_W / scale;
+        const vh = BASE_H / scale;
+        if (mapSvg && typeof mapSvg.getScreenCTM === 'function') {
+            const ctm = mapSvg.getScreenCTM();
+            if (ctm && ctm.a > 0 && ctm.d > 0 && Number.isFinite(ctm.a) && Number.isFinite(ctm.d)) {
+                try {
+                    const inv = ctm.inverse();
+                    if (typeof DOMPoint === 'function') {
+                        const pt = new DOMPoint(clientX, clientY).matrixTransform(inv);
+                        if (Number.isFinite(pt.x) && Number.isFinite(pt.y)) {
+                            return { x: pt.x, y: pt.y };
+                        }
+                    }
+                    if (typeof mapSvg.createSVGPoint === 'function') {
+                        const pt = mapSvg.createSVGPoint();
+                        pt.x = clientX;
+                        pt.y = clientY;
+                        const svgPt = pt.matrixTransform(inv);
+                        if (Number.isFinite(svgPt.x) && Number.isFinite(svgPt.y)) {
+                            return { x: svgPt.x, y: svgPt.y };
+                        }
+                    }
+                } catch {
+                    // Fallback to bounding-rect aspect-ratio calculation
+                }
+            }
+        }
+        const rect = mapSvg ? mapSvg.getBoundingClientRect() : null;
+        if (!rect || !rect.width || !rect.height) {
+            return { x: vx + vw / 2, y: vy + vh / 2 };
+        }
+        const pxPerUnit = Math.min(rect.width / vw, rect.height / vh);
+        const drawnW = vw * pxPerUnit;
+        const drawnH = vh * pxPerUnit;
+        const offsetX = rect.left + (rect.width - drawnW) / 2;
+        const offsetY = rect.top + (rect.height - drawnH) / 2;
+        return {
+            x: vx + (clientX - offsetX) / pxPerUnit,
+            y: vy + (clientY - offsetY) / pxPerUnit
+        };
+    }
+
+    function applyViewBox() {
+        if (!mapSvg) return;
+        scale = clamp(scale, MIN_SCALE, MAX_SCALE);
+        if (scale <= 1.01) {
+            scale = 1;
+            vx = 0;
+            vy = 0;
+        } else {
+            const vw = BASE_W / scale;
+            const vh = BASE_H / scale;
+            vx = clamp(vx, 0, Math.max(0, BASE_W - vw));
+            vy = clamp(vy, 0, Math.max(0, BASE_H - vh));
+        }
+
+        const vw = BASE_W / scale;
+        const vh = BASE_H / scale;
+        const fmt = (n) => Number(n.toFixed(2));
+        mapSvg.setAttribute('viewBox', `${fmt(vx)} ${fmt(vy)} ${fmt(vw)} ${fmt(vh)}`);
+
+        const isZoomed = scale > 1.01;
+        if (mapViewport) {
+            mapViewport.classList.toggle('is-zoomed', isZoomed);
+            if (!isZoomed) {
+                mapViewport.classList.remove('is-dragging');
+            }
+        }
+        if (zoomReadoutBtn) {
+            zoomReadoutBtn.textContent = isZoomed ? `${Math.round(scale * 100)}% ↺` : '100%';
+        }
+        if (zoomOutBtn) {
+            zoomOutBtn.disabled = !isZoomed;
+        }
+        if (zoomInBtn) {
+            zoomInBtn.disabled = scale >= MAX_SCALE - 0.01;
+        }
+        if (!isZoomed && jumpPill) {
+            jumpPill.classList.add('hidden');
+        }
+    }
+
+    function resetZoom() {
+        scale = 1;
+        vx = 0;
+        vy = 0;
+        applyViewBox();
+    }
+
+    function zoomAt(nextScale, anchorClientX, anchorClientY) {
+        const clamped = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+        if (clamped <= 1.01) {
+            resetZoom();
+            return;
+        }
+        const curVw = BASE_W / scale;
+        const curVh = BASE_H / scale;
+        let anchorX = vx + curVw / 2;
+        let anchorY = vy + curVh / 2;
+        let u = 0.5;
+        let v = 0.5;
+
+        if (Number.isFinite(anchorClientX) && Number.isFinite(anchorClientY)) {
+            const svgPt = clientToSvg(anchorClientX, anchorClientY);
+            anchorX = svgPt.x;
+            anchorY = svgPt.y;
+            u = (anchorX - vx) / curVw;
+            v = (anchorY - vy) / curVh;
+        }
+
+        scale = clamped;
+        const nextVw = BASE_W / scale;
+        const nextVh = BASE_H / scale;
+        vx = anchorX - u * nextVw;
+        vy = anchorY - v * nextVh;
+        applyViewBox();
+    }
+
+    function zoomCentered(nextScale) {
+        if (!mapViewport) {
+            zoomAt(nextScale);
+            return;
+        }
+        const rect = mapViewport.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+            zoomAt(nextScale, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        } else {
+            zoomAt(nextScale);
+        }
+    }
+
+    function applyTheaterMode() {
+        document.body.classList.toggle('map-theater-mode', isTheaterMode);
+        if (theaterToggleBtn) {
+            theaterToggleBtn.setAttribute('aria-pressed', isTheaterMode ? 'true' : 'false');
+            theaterToggleBtn.textContent = isTheaterMode ? '◫ ย่อกลับปกติ' : '▭ ขยายเต็มจอ';
+        }
+    }
+
+    function toggleTheaterMode() {
+        isTheaterMode = !isTheaterMode;
+        try {
+            localStorage.setItem(THEATER_STORAGE_KEY, isTheaterMode ? '1' : '0');
+        } catch {
+            // Ignore storage restrictions
+        }
+        applyTheaterMode();
+    }
 
     function renderMapSvg() {
         if (!edgesLayer || !nodesLayer) return;
@@ -5641,29 +6114,33 @@ function initMapTab(containerEl, callbacks = {}) {
                 </div>
             </div>
 
-            ${portraitHtml}
-
-            ${buildFightCardHtml(hero)}
-
-            <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
-                ${powerText ? `
-                    <div class="bg-slate-900/90 rounded-2xl p-3 border border-slate-700">
-                        <div class="font-comic font-bold text-yellow-400 text-xs mb-0.5">⚡ พลังวิเศษสุดเจ๋ง</div>
-                        <p class="text-slate-100">${escapeHtml(powerText)}</p>
+            <div class="hero-detail-body space-y-3.5 sm:space-y-4">
+                <div class="hero-detail-primary space-y-3.5 sm:space-y-4">
+                    ${portraitHtml}
+                    ${buildFightCardHtml(hero)}
+                </div>
+                <div class="hero-detail-secondary space-y-3.5 sm:space-y-4">
+                    <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                        ${powerText ? `
+                            <div class="bg-slate-900/90 rounded-2xl p-3 border border-slate-700">
+                                <div class="font-comic font-bold text-yellow-400 text-xs mb-0.5">⚡ พลังวิเศษสุดเจ๋ง</div>
+                                <p class="text-slate-100">${escapeHtml(powerText)}</p>
+                            </div>
+                        ` : ''}
+                        ${funFactText ? `
+                            <div class="bg-amber-950/40 rounded-2xl p-3 border border-amber-500/30">
+                                <div class="font-comic font-bold text-amber-300 text-xs mb-0.5">💡 เกร็ดน่ารู้สำหรับน้องๆ</div>
+                                <p class="text-amber-100">${escapeHtml(funFactText)}</p>
+                            </div>
+                        ` : ''}
                     </div>
-                ` : ''}
-                ${funFactText ? `
-                    <div class="bg-amber-950/40 rounded-2xl p-3 border border-amber-500/30">
-                        <div class="font-comic font-bold text-amber-300 text-xs mb-0.5">💡 เกร็ดน่ารู้สำหรับน้องๆ</div>
-                        <p class="text-amber-100">${escapeHtml(funFactText)}</p>
-                    </div>
-                ` : ''}
-            </div>
 
-            <div class="space-y-2">
-                <div class="font-comic font-bold text-xs sm:text-sm text-sky-300">🔗 เชื่อมโยงกับใครบ้าง? (แตะเพื่อสลับไปดูคนนั้น!)</div>
-                <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
-                    ${relationsHtml || '<p class="text-xs text-slate-400">ยังไม่มีข้อมูลการเชื่อมโยง</p>'}
+                    <div class="space-y-2">
+                        <div class="font-comic font-bold text-xs sm:text-sm text-sky-300">🔗 เชื่อมโยงกับใครบ้าง? (แตะเพื่อสลับไปดูคนนั้น!)</div>
+                        <div class="hero-detail-relations-list space-y-2 max-h-64 overflow-y-auto pr-1">
+                            ${relationsHtml || '<p class="text-xs text-slate-400">ยังไม่มีข้อมูลการเชื่อมโยง</p>'}
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
@@ -5674,13 +6151,24 @@ function initMapTab(containerEl, callbacks = {}) {
     }
 
     function selectHero(heroId, { shouldScrollPortrait = false } = {}) {
-        if (!heroById.has(heroId)) return;
+        const hero = heroById.get(heroId);
+        if (!hero) return;
         selectedHeroId = heroId;
         renderMapSvg();
         renderDetailCard();
 
         if (shouldScrollPortrait && window.innerWidth < 1024 && detailCard) {
-            detailCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (scale > 1.01) {
+                if (jumpPill) {
+                    jumpPill.textContent = `${hero.emoji || '🦸'} ${hero.shortName || hero.name} — อ่านข้อมูล ↓`;
+                    jumpPill.classList.remove('hidden');
+                }
+            } else {
+                if (jumpPill) {
+                    jumpPill.classList.add('hidden');
+                }
+                detailCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
     }
 
@@ -5703,7 +6191,240 @@ function initMapTab(containerEl, callbacks = {}) {
         });
     }
 
+    // Touch pan & 2-finger pinch-zoom on #hero-map-viewport
+    if (mapViewport) {
+        let touchMode = 'none'; // 'none' | 'pan' | 'pinch'
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartVx = 0;
+        let touchStartVy = 0;
+        let touchDidDrag = false;
+        let pinchStartDist = 1;
+        let pinchStartScale = 1;
+        let pinchAnchorSvgX = BASE_W / 2;
+        let pinchAnchorSvgY = BASE_H / 2;
+
+        function startPinch(t0, t1) {
+            const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+            const midX = (t0.clientX + t1.clientX) / 2;
+            const midY = (t0.clientY + t1.clientY) / 2;
+            const anchor = clientToSvg(midX, midY);
+            touchMode = 'pinch';
+            pinchStartDist = Math.max(dist, 1);
+            pinchStartScale = scale;
+            pinchAnchorSvgX = anchor.x;
+            pinchAnchorSvgY = anchor.y;
+            touchDidDrag = true;
+            mapViewport.classList.add('is-dragging');
+        }
+
+        // Prevent iOS Safari / WKWebView proprietary pinch gestures from hijacking whole-page zoom
+        function blockSafariGesture(event) {
+            if (event.target && event.target.closest && event.target.closest('#map-jump-detail-pill')) return;
+            event.preventDefault();
+        }
+        mapViewport.addEventListener('gesturestart', blockSafariGesture, { passive: false });
+        mapViewport.addEventListener('gesturechange', blockSafariGesture, { passive: false });
+        mapViewport.addEventListener('gestureend', blockSafariGesture, { passive: false });
+
+        mapViewport.addEventListener('touchstart', (event) => {
+            if (event.target && event.target.closest('#map-jump-detail-pill')) return;
+            if (event.touches.length >= 2) {
+                event.preventDefault();
+                startPinch(event.touches[0], event.touches[1]);
+                return;
+            }
+            if (event.touches.length === 1) {
+                if (scale > 1.01) {
+                    touchMode = 'pan';
+                    touchStartX = event.touches[0].clientX;
+                    touchStartY = event.touches[0].clientY;
+                    touchStartVx = vx;
+                    touchStartVy = vy;
+                    touchDidDrag = false;
+                } else {
+                    touchMode = 'none';
+                    touchDidDrag = false;
+                }
+            }
+        }, { passive: false });
+
+        mapViewport.addEventListener('touchmove', (event) => {
+            if (event.touches.length >= 2) {
+                event.preventDefault();
+                const t0 = event.touches[0];
+                const t1 = event.touches[1];
+                if (touchMode !== 'pinch') {
+                    startPinch(t0, t1);
+                    return;
+                }
+                const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+                const midX = (t0.clientX + t1.clientX) / 2;
+                const midY = (t0.clientY + t1.clientY) / 2;
+                const targetScale = clamp(pinchStartScale * (dist / pinchStartDist), MIN_SCALE, MAX_SCALE);
+
+                if (targetScale <= 1.01) {
+                    resetZoom();
+                } else {
+                    const curMidSvg = clientToSvg(midX, midY);
+                    const curVw = BASE_W / scale;
+                    const curVh = BASE_H / scale;
+                    const u = (curMidSvg.x - vx) / curVw;
+                    const v = (curMidSvg.y - vy) / curVh;
+
+                    scale = targetScale;
+                    const nextVw = BASE_W / scale;
+                    const nextVh = BASE_H / scale;
+                    vx = pinchAnchorSvgX - u * nextVw;
+                    vy = pinchAnchorSvgY - v * nextVh;
+                    applyViewBox();
+                }
+                touchDidDrag = true;
+                return;
+            }
+
+            if (event.touches.length === 1 && touchMode === 'pan' && scale > 1.01) {
+                event.preventDefault();
+                const dx = event.touches[0].clientX - touchStartX;
+                const dy = event.touches[0].clientY - touchStartY;
+                if (!touchDidDrag && Math.hypot(dx, dy) > 8) {
+                    touchDidDrag = true;
+                    mapViewport.classList.add('is-dragging');
+                }
+                const pxPerSvg = getRenderedScale();
+                vx = touchStartVx - dx / pxPerSvg;
+                vy = touchStartVy - dy / pxPerSvg;
+                applyViewBox();
+            }
+        }, { passive: false });
+
+        function handleTouchEnd(event) {
+            if (touchMode === 'pinch' && event.touches.length === 1) {
+                suppressClickUntil = Date.now() + 350;
+                if (scale > 1.01) {
+                    touchMode = 'pan';
+                    touchStartX = event.touches[0].clientX;
+                    touchStartY = event.touches[0].clientY;
+                    touchStartVx = vx;
+                    touchStartVy = vy;
+                    touchDidDrag = true;
+                } else {
+                    touchMode = 'none';
+                    touchDidDrag = false;
+                    mapViewport.classList.remove('is-dragging');
+                }
+                return;
+            }
+
+            if (event.touches.length === 0) {
+                if (touchDidDrag) {
+                    suppressClickUntil = Date.now() + 350;
+                }
+                touchMode = 'none';
+                touchDidDrag = false;
+                mapViewport.classList.remove('is-dragging');
+            }
+        }
+
+        mapViewport.addEventListener('touchend', handleTouchEnd);
+        mapViewport.addEventListener('touchcancel', handleTouchEnd);
+
+        // Desktop mouse drag panning when zoomed > 1x
+        let isMousePanning = false;
+        let mouseStartX = 0;
+        let mouseStartY = 0;
+        let mouseStartVx = 0;
+        let mouseStartVy = 0;
+        let mouseDidDrag = false;
+
+        mapViewport.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0) return;
+            if (scale <= 1.01) return;
+            if (event.target && event.target.closest('#map-jump-detail-pill')) return;
+            isMousePanning = true;
+            mouseStartX = event.clientX;
+            mouseStartY = event.clientY;
+            mouseStartVx = vx;
+            mouseStartVy = vy;
+            mouseDidDrag = false;
+        });
+
+        window.addEventListener('pointermove', (event) => {
+            if (!isMousePanning) return;
+            const dx = event.clientX - mouseStartX;
+            const dy = event.clientY - mouseStartY;
+            if (!mouseDidDrag && Math.hypot(dx, dy) > 6) {
+                mouseDidDrag = true;
+                mapViewport.classList.add('is-dragging');
+            }
+            if (mouseDidDrag) {
+                const pxPerSvg = getRenderedScale();
+                vx = mouseStartVx - dx / pxPerSvg;
+                vy = mouseStartVy - dy / pxPerSvg;
+                applyViewBox();
+            }
+        });
+
+        function endMousePan() {
+            if (!isMousePanning) return;
+            isMousePanning = false;
+            mapViewport.classList.remove('is-dragging');
+            if (mouseDidDrag) {
+                suppressClickUntil = Date.now() + 350;
+            }
+            mouseDidDrag = false;
+        }
+
+        window.addEventListener('pointerup', endMousePan);
+        window.addEventListener('pointercancel', endMousePan);
+
+        // Desktop Ctrl+Wheel / Meta+Wheel zoom (never intercepts regular page scroll)
+        mapViewport.addEventListener('wheel', (event) => {
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            const factor = clamp(Math.exp(-event.deltaY * 0.004), 0.7, 1.45);
+            const nextScale = scale * factor;
+            zoomAt(nextScale <= 1.03 && factor < 1 ? 1 : nextScale, event.clientX, event.clientY);
+        }, { passive: false });
+    }
+
     containerEl.addEventListener('click', (event) => {
+        const zoomInTarget = event.target.closest('[data-action="map-zoom-in"]');
+        if (zoomInTarget) {
+            zoomCentered(scale + 0.5);
+            return;
+        }
+
+        const zoomOutTarget = event.target.closest('[data-action="map-zoom-out"]');
+        if (zoomOutTarget) {
+            const next = scale - 0.5;
+            zoomCentered(next <= 1.08 ? 1 : next);
+            return;
+        }
+
+        const zoomResetTarget = event.target.closest('[data-action="map-zoom-reset"]');
+        if (zoomResetTarget) {
+            resetZoom();
+            return;
+        }
+
+        const theaterBtn = event.target.closest('[data-action="toggle-theater"]');
+        if (theaterBtn) {
+            toggleTheaterMode();
+            return;
+        }
+
+        const jumpBtn = event.target.closest('[data-action="jump-hero-detail"]');
+        if (jumpBtn) {
+            if (detailCard) {
+                detailCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            if (jumpPill) {
+                jumpPill.classList.add('hidden');
+            }
+            return;
+        }
+
         const filterBtn = event.target.closest('[data-action="filter-map"]');
         if (filterBtn) {
             const nextFilter = filterBtn.dataset.filter || 'all';
@@ -5723,6 +6444,7 @@ function initMapTab(containerEl, callbacks = {}) {
                     if (first) selectedHeroId = first.id;
                 }
             }
+            resetZoom();
             renderMapSvg();
             renderDetailCard();
             return;
@@ -5753,6 +6475,7 @@ function initMapTab(containerEl, callbacks = {}) {
 
         const heroTarget = event.target.closest('[data-action="select-hero"]');
         if (heroTarget) {
+            if (Date.now() < suppressClickUntil) return;
             const heroId = heroTarget.dataset.heroId;
             const fromList = heroTarget.dataset.fromList === '1';
             selectHero(heroId, { shouldScrollPortrait: !fromList });
@@ -5774,6 +6497,40 @@ function initMapTab(containerEl, callbacks = {}) {
         }
     });
 
+    // Global desktop keyboard shortcut: press T to toggle Theater Mode
+    function isModalOpen(modalId) {
+        const el = document.getElementById(modalId);
+        return Boolean(el && !el.classList.contains('hidden'));
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 't' && event.key !== 'T') return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (window.innerWidth < 1024) return;
+        if (!document.body.classList.contains('tab-map-active')) return;
+        if (
+            isModalOpen('locked-video-modal') ||
+            isModalOpen('portrait-modal') ||
+            isModalOpen('confirm-reset-modal')
+        ) {
+            return;
+        }
+        const target = event.target;
+        if (
+            target &&
+            (target.tagName === 'INPUT' ||
+                target.tagName === 'TEXTAREA' ||
+                target.tagName === 'SELECT' ||
+                target.isContentEditable)
+        ) {
+            return;
+        }
+        event.preventDefault();
+        toggleTheaterMode();
+    });
+
+    applyTheaterMode();
+    applyViewBox();
     renderMapSvg();
     renderDetailCard();
 }
@@ -6937,6 +7694,8 @@ function switchTab(tabName) {
         }
     });
 
+    document.body.classList.toggle('tab-map-active', tabName === 'map');
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -6957,6 +7716,9 @@ function initApp() {
     } catch {
         document.body.classList.add('is-embedded');
     }
+
+    // 0b. Mark Map tab active by default for desktop Theater Mode scoping
+    document.body.classList.add('tab-map-active');
 
     // 1. Initialize shared modals
     initVideoPlayer();
